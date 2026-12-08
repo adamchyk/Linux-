@@ -40,49 +40,23 @@
 
 ## 📚 Содержание
 
-0. [🧠 Теория: как устроен Linux](#-0-теория-как-устроен-linux) — ядро, файлы, inode, права, процессы, потоки, PATH, кавычки, память, загрузка, ФС, пакеты, сеть, SSH-ключи
-1. [Первые шаги и справка](#-1-первые-шаги-и-справка)
-2. [Навигация по файловой системе](#-2-навигация-по-файловой-системе)
-3. [Работа с файлами и папками](#-3-работа-с-файлами-и-папками)
-4. [Просмотр содержимого файлов](#-4-просмотр-содержимого-файлов)
-5. [Поиск: find, locate, grep](#-5-поиск-find-locate-grep)
-6. [Права доступа: chmod, chown](#-6-права-доступа-chmod-chown)
-7. [Пользователи и группы, sudo](#-7-пользователи-и-группы-sudo)
-8. [Процессы и сигналы](#-8-процессы-и-сигналы)
-9. [Информация о системе](#-9-информация-о-системе)
-10. [Диски и файловые системы](#-10-диски-и-файловые-системы)
-11. [Сеть](#-11-сеть)
-12. [SSH, SCP, rsync](#-12-ssh-scp-rsync)
-13. [Архивы и сжатие](#-13-архивы-и-сжатие)
-14. [Пакетные менеджеры](#-14-пакетные-менеджеры-apt-dnf-pacman)
-15. [Systemd и службы](#-15-systemd-и-службы)
-16. [Логи и journalctl](#-16-логи-и-journalctl)
-17. [Обработка текста: sed, awk, cut, sort](#-17-обработка-текста-sed-awk-cut-sort)
-18. [Перенаправление, пайпы, xargs](#-18-перенаправление-пайпы-xargs)
-19. [Bash: переменные и скрипты](#-19-bash-переменные-и-скрипты)
-20. [Горячие клавиши терминала](#-20-горячие-клавиши-терминала)
-21. [Vim — минимум для выживания](#-21-vim--минимум-для-выживания)
-22. [Cron — планировщик задач](#-22-cron--планировщик-задач)
-23. [Файрвол: ufw, firewalld, iptables](#-23-файрвол-ufw-firewalld-iptables)
-24. [Структура каталогов Linux (FHS)](#-24-структура-каталогов-linux-fhs)
-25. [Полезные однострочники](#-25-полезные-однострочники)
-26. [🟡 Bash для профи: массивы, раскрытие параметров, trap](#-26-bash-для-профи-массивы-раскрытие-параметров-trap)
-27. [🟡 LVM, RAID и снапшоты](#-27-lvm-raid-и-снапшоты)
-28. [🟡 Продвинутая сеть](#-28-продвинутая-сеть)
-29. [🟡 Производительность и трассировка](#-29-производительность-и-трассировка)
-30. [🟡 Systemd для профи](#-30-systemd-для-профи)
-31. [🟡 Ядро: sysctl, модули, лимиты, cgroups](#-31-ядро-sysctl-модули-лимиты-cgroups)
-32. [🟡 Безопасность и hardening](#-32-безопасность-и-hardening)
-33. [🟡 Контейнеры изнутри: namespaces, Docker, Podman](#-33-контейнеры-изнутри-namespaces-docker-podman)
-34. [🔴 Восстановление системы](#-34-восстановление-системы)
-35. [🎯 Вопросы с собеседований](#-35-вопросы-с-собеседований)
-36. [Диагностика: что делать, если…](#-36-диагностика-что-делать-если)
-37. [Опасные команды](#️-37-опасные-команды-)
-38. [🧰 Практические сценарии: пошаговые рецепты](#-38-практические-сценарии-пошаговые-рецепты)
-39. [🎓 Практикум: задачи с решениями](#-39-практикум-задачи-с-решениями)
-40. [Глоссарий](#-глоссарий)
+Нашёл ошибку или знаешь полезную команду?
 
----
+1. Сделай **Fork** репозитория
+2. Добавь или исправь команду (коротко, с понятным описанием)
+3. Открой **Pull Request**
+
+Идеи и вопросы — в **Issues**.
+
+<div align="center">
+
+**Если шпаргалка помогла — поставь ⭐, это помогает другим найти её!**
+
+Распространяется по лицензии **MIT**.
+
+</div>
+
+<sub>linux шпаргалка · команды linux · linux cheat sheet · bash шпаргалка · терминал linux для начинающих · команды терминала ubuntu · linux commands · shell cheatsheet · devops · sysadmin · chmod · grep · sed · awk · ssh · systemctl · journalctl · cron · vim · lvm · raid · cgroups · namespaces · selinux · docker · podman · ebpf · strace · perf · sysctl · hardening · собеседование linux</sub>
 
 ## 🧠 0. Теория: как устроен Linux
 
@@ -345,63 +319,166 @@ Mem:            15Gi       4.1Gi       1.2Gi       300Mi        10Gi        11Gi
 
 ## 🟢 1. Первые шаги и справка
 
-| Команда | Что делает |
-|---|---|
-| `man ls` | Полное руководство по команде (`q` — выход, `/слово` — поиск) |
-| `ls --help` | Краткая справка по ключам |
-| `tldr tar` | Короткие примеры использования (нужно установить `tldr`) |
-| `whatis cp` | Однострочное описание команды |
-| `apropos archive` | Найти команду по ключевому слову |
-| `type cd` / `which python3` | Что это: встроенная команда, алиас или файл, и где он лежит |
-| `history` | История команд |
-| `clear` или `Ctrl+L` | Очистить экран |
-| `exit` или `Ctrl+D` | Выйти из терминала / сессии |
+`man ls` — Полное руководство по команде (`q` — выход, `/слово` — поиск)
+```bash
+man ls          # полная справка: выход — q, поиск — /слово
+man chmod
+```
+
+`ls --help` — Краткая справка по ключам
+```bash
+ls --help       # короткий список ключей
+cp --help
+```
+
+`tldr tar` — Короткие примеры использования (нужно установить `tldr`)
+```bash
+tldr rsync      # готовые примеры, если установлен tldr
+tldr tar
+```
+
+`whatis cp` — Однострочное описание команды
+```bash
+whatis tar      # tar (1) - an archiving utility
+whatis cp
+```
+
+`apropos archive` — Найти команду по ключевому слову
+```bash
+apropos archive # список команд по слову «archive»
+apropos network
+```
+
+`type cd` — Что это: встроенная команда, алиас или файл, и где он лежит
+```bash
+type cd         # cd is a shell builtin
+type ls
+type python3
+```
+
+`which python3` — Что это: встроенная команда, алиас или файл, и где он лежит
+```bash
+which python3   # /usr/bin/python3
+which node
+which git
+```
+
+`history` — История команд
+```bash
+history | grep ssh    # какие ssh-команды вводил раньше
+history | tail -20
+```
+
+`clear` — Очистить экран (то же — Ctrl+L)
+```bash
+clear
+reset
+```
+
+`exit` — Выйти из терминала / сессии (то же — Ctrl+D)
+```bash
+exit
+exit 0
+logout
+```
 
 > 💡 Не помнишь команду? Нажми `Ctrl+R` и начни вводить её часть — bash найдёт её в истории.
-
-**Узнать, что делает команда:**
-
-```bash
-$ man ls          # полная справка: выход — q, поиск — /слово
-$ ls --help       # короткий список ключей
-$ whatis tar      # tar (1) - an archiving utility
-$ tldr rsync      # готовые примеры, если установлен tldr
-```
-
-**Найти, где лежит команда, и что это вообще:**
-
-```bash
-$ type cd         # cd is a shell builtin
-$ which python3   # /usr/bin/python3
-$ apropos archive # список команд по слову «archive»
-```
-
-**История команд:**
-
-```bash
-$ history | grep ssh    # какие ssh-команды вводил раньше
-$ !142                  # повторить команду №142 из истории
-$ Ctrl+R                # интерактивный поиск: вводишь часть команды, Enter — выполнить
-```
 
 ---
 
 ## 🟢 2. Навигация по файловой системе
 
-| Команда | Что делает |
-|---|---|
-| `pwd` | Показать текущую директорию |
-| `cd /etc` | Перейти по абсолютному пути |
-| `cd ..` | На уровень выше |
-| `cd ~` или `cd` | В домашнюю папку |
-| `cd -` | Вернуться в предыдущую папку |
-| `ls` | Список файлов |
-| `ls -la` | Все файлы (включая скрытые) с подробностями |
-| `ls -lh` | Размеры в человекочитаемом виде (K, M, G) |
-| `ls -lt` | Сортировка по времени изменения |
-| `ls -lS` | Сортировка по размеру |
-| `tree -L 2` | Дерево каталогов глубиной 2 |
-| `pushd /var/log` / `popd` | Перейти, запомнив, и вернуться обратно |
+`pwd` — Показать текущую директорию
+```bash
+pwd                  # /home/alice — где я сейчас
+pwd -P
+```
+
+`cd /etc` — Перейти по абсолютному пути
+```bash
+cd /etc/nginx        # перейти к конфигам nginx
+cd /etc
+cd /var/log
+```
+
+`cd ..` — На уровень выше
+```bash
+cd ..                # подняться на уровень выше — в /etc
+cd ../..
+```
+
+`cd ~` — В домашнюю папку
+```bash
+cd ~
+cd ~/projects
+cd ~/docs
+```
+
+`cd` — В домашнюю папку
+```bash
+cd                   # домой, в /home/alice
+cd && pwd
+```
+
+`cd -` — Вернуться в предыдущую папку
+```bash
+cd -                 # вернуться обратно в /etc/nginx
+cd - && pwd
+```
+
+`ls` — Список файлов
+```bash
+ls /var/log                # просто имена файлов
+ls
+ls /etc
+```
+
+`ls -la` — Все файлы (включая скрытые) с подробностями
+```bash
+ls -la ~                  # и скрытые тоже (.bashrc, .ssh)
+ls -la
+ls -la /etc
+```
+
+`ls -lh` — Размеры в человекочитаемом виде (K, M, G)
+```bash
+ls -lh ~/Загрузки          # с размерами: 12M, 340K
+ls -lh
+ls -lh /var/log
+```
+
+`ls -lt` — Сортировка по времени изменения
+```bash
+ls -lt /var/log            # сначала свежие файлы
+ls -lt
+```
+
+`ls -lS` — Сортировка по размеру
+```bash
+ls -lS
+ls -lS /var/log
+ls -lhS ~/Videos
+```
+
+`tree -L 2` — Дерево каталогов глубиной 2
+```bash
+tree -L 2 ~/projects      # дерево проекта на 2 уровня вглубь
+tree -L 2
+tree -L 1 /etc
+```
+
+`pushd /var/log` — Перейти, запомнив, и вернуться обратно
+```bash
+pushd /var/log/nginx   # перешёл и запомнил, откуда пришёл
+pushd /var/log
+pushd ~/projects
+```
+
+`popd` — Вернуться обратно (туда, куда запомнил pushd)
+```bash
+popd                   # вернулся обратно
+popd && pwd
+```
 
 **Специальные пути:**
 
@@ -413,59 +490,137 @@ $ Ctrl+R                # интерактивный поиск: вводишь 
 -     предыдущая папка (для cd)
 ```
 
-**Прогулка по системе:**
-
-```bash
-$ pwd                  # /home/alice — где я сейчас
-$ cd /etc/nginx        # перейти к конфигам nginx
-$ cd ..                # подняться на уровень выше — в /etc
-$ cd -                 # вернуться обратно в /etc/nginx
-$ cd                   # домой, в /home/alice
-```
-
-**Посмотреть, что внутри:**
-
-```bash
-$ ls /var/log                # просто имена файлов
-$ ls -lh ~/Загрузки          # с размерами: 12M, 340K
-$ ls -lt /var/log            # сначала свежие файлы
-$ ls -la ~                  # и скрытые тоже (.bashrc, .ssh)
-$ tree -L 2 ~/projects      # дерево проекта на 2 уровня вглубь
-```
-
-**pushd/popd — как закладки:**
-
-```bash
-$ pushd /var/log/nginx   # перешёл и запомнил, откуда пришёл
-$ popd                   # вернулся обратно
-```
-
 ---
 
 ## 🟢 3. Работа с файлами и папками
 
-| Команда | Что делает |
-|---|---|
-| `touch file.txt` | Создать пустой файл / обновить дату |
-| `mkdir dir` | Создать папку |
-| `mkdir -p a/b/c` | Создать вложенные папки |
-| `cp file.txt copy.txt` | Копировать файл |
-| `cp -r dir/ backup/` | Копировать папку рекурсивно |
-| `cp -a src/ dst/` | Копировать с сохранением прав, владельцев, дат |
-| `mv old.txt new.txt` | Переименовать |
-| `mv file.txt /tmp/` | Переместить |
-| `mv -n a b` | Не перезаписывать существующий файл |
-| `rm file.txt` | Удалить файл |
-| `rm -i file.txt` | Удалить с подтверждением |
-| `rm -r dir/` | 🔴 Удалить папку со всем содержимым |
-| `rmdir dir` | Удалить пустую папку |
-| `ln -s /path/target link` | Создать символическую ссылку |
-| `ln target hardlink` | Создать жёсткую ссылку |
-| `stat file.txt` | Подробная информация о файле |
-| `file image.png` | Определить тип файла |
-| `du -sh dir/` | Размер папки |
-| `basename /a/b/c.txt` → `c.txt` | Имя файла из пути |
-| `dirname /a/b/c.txt` → `/a/b` | Папка из пути |
+`touch file.txt` — Создать пустой файл / обновить дату
+```bash
+touch README.md notes.txt                   # пустые файлы
+touch notes.txt
+touch -d "2026-01-01" report.txt
+```
+
+`mkdir dir` — Создать папку
+```bash
+mkdir photos
+mkdir backup
+```
+
+`mkdir -p a/b/c` — Создать вложенные папки
+```bash
+mkdir -p ~/projects/shop/{src,tests,docs}   # вся структура одной командой
+mkdir -p a/b/c
+mkdir -p project/{src,tests,docs}
+```
+
+`cp file.txt copy.txt` — Копировать файл
+```bash
+cp nginx.conf nginx.conf.bak        # копия рядом, оригинал на месте
+cp report.pdf report-backup.pdf
+```
+
+`cp -r dir/ backup/` — Копировать папку рекурсивно
+```bash
+cp -r ~/projects/shop /tmp/shop-backup/   # папку — только с -r, без него ошибка
+cp -r photos/ photos-backup/
+```
+
+`cp -a src/ dst/` — Копировать с сохранением прав, владельцев, дат
+```bash
+cp -a photos/ photos-backup/        # со всеми правами, владельцами и датами
+cp -a /etc/nginx /root/nginx-backup/
+```
+
+`mv old.txt new.txt` — Переименовать
+```bash
+mv report.txt report-final.txt
+mv foto.jpg photo-final.jpg
+mv draft.md draft-v2.md
+```
+
+> 🔴 `mv` без `-i` молча перезаписывает файл с тем же именем. Перед рискованным перемещением сделай копию или используй `mv -i`.
+
+`mv file.txt /tmp/` — Переместить
+```bash
+mv ~/Загрузки/foto.jpg ~/Фото/2026/
+mv *.log /var/log/archive/
+mv -n new.txt old.txt
+```
+
+`mv -n a b` — Не перезаписывать существующий файл
+```bash
+mv -n new.txt old.txt                    # не перезаписывать, если old.txt уже есть
+mv -n report.txt report-final.txt
+```
+
+`rm file.txt` — Удалить файл
+```bash
+rm draft.txt                # файл удалён безвозвратно, корзины нет
+rm /tmp/cache.tmp
+```
+
+`rm -i file.txt` — Удалить с подтверждением
+```bash
+rm -i *.log                 # спрашивать про каждый файл
+rm -i draft.txt
+rm -i *.tmp
+```
+
+`rm -r dir/` — 🔴 Удалить папку со всем содержимым
+```bash
+rm -r ~/projects/old-shop/  # 🔴 папка со всем содержимым
+rm -r node_modules/
+```
+
+`rmdir dir` — Удалить пустую папку
+```bash
+rmdir empty-dir/            # только пустая папка, иначе ошибка
+rmdir old/
+```
+
+`ln -s /path/target link` — Создать символическую ссылку
+```bash
+ln -s /opt/myapp/config.yaml ~/config.yaml   # ярлык на файл
+ln -s /var/www/html ~/html
+```
+
+`ln target hardlink` — Создать жёсткую ссылку
+```bash
+ln report.pdf report-hardlink.pdf
+ln /data/file.txt ~/file.txt
+```
+
+`stat file.txt` — Подробная информация о файле
+```bash
+stat report.pdf                              # размер, владелец, даты, inode
+stat -c '%s %n' *.log
+```
+
+`file image.png` — Определить тип файла
+```bash
+file backup.tar.gz                           # backup.tar.gz: gzip compressed data
+file image.png
+file script.sh
+```
+
+`du -sh dir/` — Размер папки
+```bash
+du -sh ~/projects/shop                       # 248M — сколько весит папка
+du -sh /var/log
+```
+
+`basename /a/b/c.txt` — Имя файла из пути
+```bash
+basename /var/log/nginx/access.log           # access.log
+basename ~/photo.jpg .jpg
+```
+
+`dirname /a/b/c.txt` — Папка из пути
+```bash
+dirname /var/log/nginx/access.log            # /var/log/nginx
+dirname ~/docs/report.txt
+```
 
 **Маски (glob):**
 
@@ -477,103 +632,107 @@ cp {a,b,c}.txt /tmp/  # a.txt b.txt c.txt
 mkdir -p project/{src,tests,docs}
 ```
 
-**Создать файлы и папки:**
-
-```bash
-$ mkdir -p ~/projects/shop/{src,tests,docs}   # вся структура одной командой
-$ cd ~/projects/shop
-$ touch README.md notes.txt                   # пустые файлы
-$ ls
-docs  notes.txt  README.md  src  tests
-```
-
-**Копировать:**
-
-```bash
-$ cp nginx.conf nginx.conf.bak        # копия рядом, оригинал на месте
-$ cp -r ~/projects/shop /tmp/shop-backup/   # папку — только с -r, без него ошибка
-$ cp -a photos/ photos-backup/        # со всеми правами, владельцами и датами
-```
-
-**Переместить и переименовать (это одна команда — mv):**
-
-```bash
-$ mv ~/Загрузки/foto.jpg ~/Фото/2026/      # файл переехал, в Загрузках его нет
-$ mv ~/Фото/2026 ~/Фото/2026-архив         # папку двигать так же, содержимое едет с ней
-$ mv report.txt report-final.txt           # «перемещение» в ту же папку = переименование
-$ mv -n new.txt old.txt                    # не перезаписывать, если old.txt уже есть
-```
-
-> 🔴 `mv` без `-i` молча перезаписывает файл с тем же именем. Перед рискованным перемещением сделай копию или используй `mv -i`.
-
-**Удалить:**
-
-```bash
-$ rm draft.txt                # файл удалён безвозвратно, корзины нет
-$ rm -i *.log                 # спрашивать про каждый файл
-rm: remove 'app.log'? y
-$ rm -r ~/projects/old-shop/  # 🔴 папка со всем содержимым
-$ rmdir empty-dir/            # только пустая папка, иначе ошибка
-```
-
-**Ссылки и информация о файле:**
-
-```bash
-$ ln -s /opt/myapp/config.yaml ~/config.yaml   # ярлык на файл
-$ ls -l ~/config.yaml                          # config.yaml -> /opt/myapp/config.yaml
-$ stat report.pdf                              # размер, владелец, даты, inode
-$ file backup.tar.gz                           # backup.tar.gz: gzip compressed data
-$ du -sh ~/projects/shop                       # 248M — сколько весит папка
-$ basename /var/log/nginx/access.log           # access.log
-$ dirname /var/log/nginx/access.log            # /var/log/nginx
-```
-
 ---
 
 ## 🟢 4. Просмотр содержимого файлов
 
-| Команда | Что делает |
-|---|---|
-| `cat file` | Вывести файл целиком |
-| `cat -n file` | С номерами строк |
-| `less file` | Постраничный просмотр (`/` поиск, `n` далее, `q` выход) |
-| `head -n 20 file` | Первые 20 строк |
-| `tail -n 20 file` | Последние 20 строк |
-| `tail -f /var/log/syslog` | Следить за файлом в реальном времени |
-| `tail -F file` | То же, но переживает ротацию логов |
-| `wc -l file` | Число строк (`-w` слова, `-c` байты) |
-| `diff a.txt b.txt` | Сравнить файлы |
-| `diff -u a b` | Сравнение в unified-формате (как в git) |
-| `cmp a b` | Побайтовое сравнение |
-| `md5sum file` / `sha256sum file` | Контрольная сумма |
-| `xxd file \| head` | Hex-дамп |
-| `strings binary` | Текстовые строки внутри бинарника |
-
-**Посмотреть файл:**
-
+`cat file` — Вывести файл целиком
 ```bash
-$ cat /etc/hostname              # весь файл целиком
-server-01
-$ cat -n deploy.sh | head -5     # первые 5 строк с номерами
-$ less /var/log/syslog           # листать стрелками, /error — поиск, q — выход
+cat /etc/hostname              # весь файл целиком
+cat /etc/hosts
+cat README.md
 ```
 
-**Начало и конец:**
-
+`cat -n file` — С номерами строк
 ```bash
-$ head -n 20 access.log         # первые 20 строк
-$ tail -n 50 app.log            # последние 50 строк
-$ tail -f /var/log/nginx/error.log   # новые строки появляются в реальном времени, Ctrl+C — выйти
-$ wc -l access.log              # 18432 — сколько строк в логе
+cat -n deploy.sh | head -5     # первые 5 строк с номерами
+cat -n script.sh
+cat -n /etc/hosts | head
 ```
 
-**Сравнить и проверить:**
-
+`less file` — Постраничный просмотр (`/` поиск, `n` далее, `q` выход)
 ```bash
-$ diff nginx.conf nginx.conf.bak    # чем отличаются два конфига
-$ diff -u old.txt new.txt | less    # в unified-формате, как в git
-$ sha256sum ubuntu.iso              # сверить с суммой на сайте: совпала — образ целый
-$ cmp -s a.bin b.bin && echo same || echo differ   # молчаливое сравнение, только код выхода
+less /var/log/syslog           # листать стрелками, /error — поиск, q — выход
+less +G app.log
+```
+
+`head -n 20 file` — Первые 20 строк
+```bash
+head -n 20 access.log         # первые 20 строк
+head -n 20 file.log
+head -n 5 /etc/passwd
+```
+
+`tail -n 20 file` — Последние 20 строк
+```bash
+tail -n 50 app.log            # последние 50 строк
+tail -n 20 file.log
+tail -n 50 /var/log/syslog
+```
+
+`tail -f /var/log/syslog` — Следить за файлом в реальном времени
+```bash
+tail -f /var/log/nginx/error.log   # новые строки появляются в реальном времени, Ctrl+C — выйти
+tail -f /var/log/syslog
+tail -f /var/log/nginx/access.log
+```
+
+`tail -F file` — То же, но переживает ротацию логов
+```bash
+tail -F /var/log/nginx/access.log
+tail -F app.log
+```
+
+`wc -l file` — Число строк (`-w` слова, `-c` байты)
+```bash
+wc -l access.log              # 18432 — сколько строк в логе
+wc -l file.txt
+wc -l *.py
+```
+
+`diff a.txt b.txt` — Сравнить файлы
+```bash
+diff nginx.conf nginx.conf.bak    # чем отличаются два конфига
+diff a.txt b.txt
+diff old.conf new.conf
+```
+
+`diff -u a b` — Сравнение в unified-формате (как в git)
+```bash
+diff -u old.txt new.txt | less    # в unified-формате, как в git
+diff -u a.txt b.txt
+diff -u /etc/nginx/nginx.conf /root/nginx.conf.bak
+```
+
+`cmp a b` — Побайтовое сравнение
+```bash
+cmp a.txt b.txt
+cmp -s a.bin b.bin && echo same || echo differ
+```
+
+`md5sum file` — Контрольная сумма
+```bash
+md5sum file.iso
+md5sum ubuntu.iso
+```
+
+`sha256sum file` — Контрольная сумма
+```bash
+sha256sum ubuntu.iso              # сверить с суммой на сайте: совпала — образ целый
+sha256sum -c SHA256SUMS
+```
+
+`xxd file | head` — Hex-дамп
+```bash
+cat -n deploy.sh | head -5     # первые 5 строк с номерами
+xxd file | head
+xxd -l 64 image.png
+```
+
+`strings binary` — Текстовые строки внутри бинарника
+```bash
+strings binary
+strings /bin/ls | grep -i version
 ```
 
 ---
@@ -606,20 +765,78 @@ locate nginx.conf      # мгновенный поиск
 
 ### grep — поиск текста внутри файлов
 
-| Команда | Что делает |
-|---|---|
-| `grep "error" file.log` | Строки со словом |
-| `grep -i "error"` | Без учёта регистра |
-| `grep -r "TODO" .` | Рекурсивно по папке |
-| `grep -rn "TODO" .` | + номера строк |
-| `grep -rl "TODO" .` | Только имена файлов |
-| `grep -v "debug"` | Строки **без** совпадения |
-| `grep -c "error"` | Количество совпадений |
-| `grep -w "cat"` | Целое слово (не `category`) |
-| `grep -E "err\|warn"` | Расширенные регулярки (ИЛИ) |
-| `grep -A 3 -B 2 "panic"` | 3 строки после и 2 до совпадения |
-| `grep -o "[0-9]\+"` | Только совпавшая часть |
-| `grep --include="*.py" -rn "import" .` | Только в `.py` файлах |
+`grep "error" file.log` — Строки со словом
+```bash
+grep "error" /var/log/syslog
+grep "error" app.log
+grep "Failed password" /var/log/auth.log | tail -5
+```
+
+`grep -i "error"` — Без учёта регистра
+```bash
+grep -i "error" app.log
+grep -i "warning" /var/log/syslog
+```
+
+`grep -r "TODO" .` — Рекурсивно по папке
+```bash
+grep -r "TODO" src/
+grep -r "FIXME" .
+```
+
+`grep -rn "TODO" .` — + номера строк
+```bash
+grep -rn "TODO" src/
+grep -rn "password" /etc --include="*.conf"
+```
+
+`grep -rl "TODO" .` — Только имена файлов
+```bash
+grep -rl "TODO" src/
+grep -rl "localhost" /etc
+```
+
+`grep -v "debug"` — Строки **без** совпадения
+```bash
+grep -v "debug" app.log
+grep -v "^#" /etc/nginx/nginx.conf
+```
+
+`grep -c "error"` — Количество совпадений
+```bash
+grep -c "error" app.log
+grep -c "GET" /var/log/nginx/access.log
+```
+
+`grep -w "cat"` — Целое слово (не `category`)
+```bash
+grep -w "cat" pets.txt
+grep -w "root" /etc/passwd
+```
+
+`grep -E "err|warn"` — Расширенные регулярки (ИЛИ)
+```bash
+grep -E "err|warn" app.log
+grep -E '^(NAME|VERSION)=' /etc/os-release
+```
+
+`grep -A 3 -B 2 "panic"` — 3 строки после и 2 до совпадения
+```bash
+grep -A 3 -B 2 "panic" app.log
+grep -A 5 "Traceback" app.log
+```
+
+`grep -o "[0-9]\+"` — Только совпавшая часть
+```bash
+grep -o "[0-9]\+" report.txt
+grep -o "user=[a-z]*" /var/log/auth.log
+```
+
+`grep --include="*.py" -rn "import" .` — Только в `.py` файлах
+```bash
+grep --include="*.py" -rn "import os" src/
+grep --include="*.conf" -rn "server_name" /etc/nginx
+```
 
 > 💡 Для больших проектов используй **ripgrep** (`rg`) — он в разы быстрее и уважает `.gitignore`.
 
@@ -664,16 +881,88 @@ locate nginx.conf      # мгновенный поиск
 
 ### Команды
 
+`chmod 755 script.sh` — задать права числами
 ```bash
-chmod 755 script.sh           # числовой способ
-chmod +x script.sh            # добавить выполнение всем
-chmod u+x,g-w,o-r file        # символьный способ (u,g,o,a / + - =)
-chmod -R 755 dir/             # рекурсивно
-chown alice file              # сменить владельца
-chown alice:devs file         # владельца и группу
+chmod 755 script.sh
+chmod 644 index.html
+chmod 755 /var/www/shop
+```
+
+`chmod +x script.sh` — добавить право на выполнение
+```bash
+chmod +x script.sh
+chmod +x deploy.sh
+chmod +x *.sh
+```
+
+**Пример из жизни: скрипт не запускается:**
+
+```bash
+$ ./deploy.sh
+bash: ./deploy.sh: Permission denied
+$ ls -l deploy.sh
+-rw-r--r-- 1 alice alice 340 Dec  7 10:00 deploy.sh
+$ chmod +x deploy.sh
+$ ls -l deploy.sh
+-rwxr--r-- 1 alice alice 340 Dec  7 10:00 deploy.sh
+$ ./deploy.sh        # теперь работает
+```
+
+`chmod u+x,g-w,o-r file` — символьный способ (u,g,o,a / + - =)
+```bash
+chmod u+x,g-w,o-r file
+chmod g+w project/
+chmod o-rwx secrets.txt
+```
+
+`chmod -R 755 dir/` — рекурсивно, для папки и всего внутри
+```bash
+chmod -R 755 /var/www/shop
+chmod -R 644 /var/www/shop/*.html
+chmod -R u=rwX,go=rX /var/www
+```
+
+`chown alice file` — сменить владельца файла
+```bash
+chown alice file
+chown bob report.pdf
+chown www-data index.html
+```
+
+`chown alice:devs file` — сменить владельца и группу
+```bash
+chown alice:devs file
+chown www-data:www-data index.html
+chown deploy:deploy app.py
+```
+
+`chown -R www-data:www-data /var/www` — сменить владельца рекурсивно
+```bash
 chown -R www-data:www-data /var/www
-chgrp devs file               # сменить группу
-umask                         # маска прав по умолчанию (обычно 022)
+chown -R www-data:www-data /var/www/shop
+chown -R alice:devs ~/projects/shop
+```
+
+**Сменить владельца папки сайта:**
+
+```bash
+$ sudo chown -R www-data:www-data /var/www/shop   # чтобы nginx мог писать файлы
+$ sudo chmod 755 /var/www/shop                    # сама папка: rwxr-xr-x
+$ sudo chmod 644 /var/www/shop/index.html         # файл: rw-r--r--
+```
+
+`chgrp devs file` — сменить только группу
+```bash
+chgrp devs file
+chgrp www-data /var/www
+chgrp devs ~/projects/shop
+```
+
+`umask` — маска прав по умолчанию (обычно 022)
+```bash
+umask
+umask 022
+umask 027
 ```
 
 ### Специальные биты 🟡
@@ -690,101 +979,221 @@ getfacl file                         # ACL-права
 setfacl -m u:bob:rw file             # дать bob чтение/запись
 ```
 
-**Пример из жизни: скрипт не запускается:**
-
-```bash
-$ ./deploy.sh
-bash: ./deploy.sh: Permission denied
-$ ls -l deploy.sh
--rw-r--r-- 1 alice alice 340 Dec  7 10:00 deploy.sh
-$ chmod +x deploy.sh
-$ ls -l deploy.sh
--rwxr--r-- 1 alice alice 340 Dec  7 10:00 deploy.sh
-$ ./deploy.sh        # теперь работает
-```
-
-**Сменить владельца папки сайта:**
-
-```bash
-$ sudo chown -R www-data:www-data /var/www/shop   # чтобы nginx мог писать файлы
-$ sudo chmod 755 /var/www/shop                    # сама папка: rwxr-xr-x
-$ sudo chmod 644 /var/www/shop/index.html         # файл: rw-r--r--
-```
-
 ---
 
 ## 🟢 7. Пользователи и группы, sudo
 
-| Команда | Что делает |
-|---|---|
-| `whoami` | Текущий пользователь |
-| `id` | UID, GID и группы |
-| `who` / `w` | Кто сейчас в системе |
-| `last` | История входов |
-| `sudo команда` | Выполнить от root |
-| `sudo -i` | Интерактивная root-сессия |
-| `su - alice` | Войти как другой пользователь |
-| `sudo adduser alice` | Создать пользователя (Debian/Ubuntu, интерактивно) |
-| `sudo useradd -m -s /bin/bash alice` | Создать пользователя (везде) |
-| `sudo passwd alice` | Задать пароль |
-| `sudo usermod -aG sudo alice` | Добавить в группу sudo (в RHEL — `wheel`) |
-| `sudo userdel -r alice` | 🔴 Удалить пользователя с домашней папкой |
-| `groups alice` | Группы пользователя |
-| `sudo groupadd devs` | Создать группу |
-| `sudo visudo` | Безопасно редактировать sudoers |
-| `sudo chage -l alice` | Срок действия пароля |
+`whoami` — Текущий пользователь
+```bash
+whoami        # alice
+whoami && echo $USER
+```
+
+`id` — UID, GID и группы
+```bash
+id deploy
+id
+id alice
+```
+
+`who` — Кто сейчас в системе
+```bash
+who           # кто сейчас залогинен
+who -a
+```
+
+`w` — Кто сейчас в системе
+```bash
+w
+w alice
+```
+
+`last` — История входов
+```bash
+last | head   # последние входы, сверху — самые свежие
+last
+last alice
+```
+
+`sudo команда` — Выполнить от root
+```bash
+sudo apt update
+sudo systemctl restart nginx
+sudo ls /root
+```
+
+`sudo -i` — Интерактивная root-сессия
+```bash
+sudo -i
+sudo -i -u postgres
+```
+
+`su - alice` — Войти как другой пользователь
+```bash
+su - alice
+su -
+su - postgres
+```
+
+`sudo adduser alice` — Создать пользователя (Debian/Ubuntu, интерактивно)
+```bash
+sudo adduser alice
+sudo adduser bob --disabled-password
+```
+
+`sudo useradd -m -s /bin/bash alice` — Создать пользователя (везде)
+```bash
+sudo useradd -m -s /bin/bash deploy   # домашняя папка и bash сразу
+sudo useradd -m -s /bin/bash alice
+sudo useradd -m -s /bin/bash -G sudo bob
+```
+
+`sudo passwd alice` — Задать пароль
+```bash
+sudo passwd deploy                   # задать пароль
+sudo passwd alice
+sudo passwd -l alice
+```
+
+`sudo usermod -aG sudo alice` — Добавить в группу sudo (в RHEL — `wheel`)
+```bash
+sudo usermod -aG sudo deploy         # дать sudo (в RHEL группа называется wheel)
+sudo usermod -aG sudo alice
+sudo usermod -aG docker,devs alice
+```
+
+`sudo userdel -r alice` — 🔴 Удалить пользователя с домашней папкой
+```bash
+sudo userdel -r deploy   # 🔴 вместе с домашней папкой и почтой
+sudo userdel -r alice
+sudo userdel bob
+```
+
+`groups alice` — Группы пользователя
+```bash
+groups deploy
+groups alice
+groups
+```
+
+`sudo groupadd devs` — Создать группу
+```bash
+sudo groupadd devs
+sudo groupadd -g 2000 devs
+```
+
+`sudo visudo` — Безопасно редактировать sudoers
+```bash
+sudo visudo
+sudo EDITOR=nano visudo
+```
+
+`sudo chage -l alice` — Срок действия пароля
+```bash
+sudo chage -l alice
+sudo chage -M 90 alice
+```
 
 **Важные файлы:** `/etc/passwd` (пользователи), `/etc/shadow` (хэши паролей), `/etc/group` (группы), `/etc/sudoers` (права sudo).
 
 > 💡 `-aG` — именно с `a`! Без неё пользователь будет удалён из всех других групп.
 
-**Новый пользователь для деплоя:**
-
-```bash
-$ sudo useradd -m -s /bin/bash deploy   # домашняя папка и bash сразу
-$ sudo passwd deploy                   # задать пароль
-$ sudo usermod -aG sudo deploy         # дать sudo (в RHEL группа называется wheel)
-$ id deploy
-uid=1001(deploy) gid=1001(deploy) groups=1001(deploy),27(sudo)
-$ groups deploy
-deploy : deploy sudo
-```
-
-**Проверить, кто в системе:**
-
-```bash
-$ whoami        # alice
-$ who           # кто сейчас залогинен
-$ last | head   # последние входы, сверху — самые свежие
-```
-
-**Удалить пользователя:**
-
-```bash
-$ sudo userdel -r deploy   # 🔴 вместе с домашней папкой и почтой
-```
-
 ---
 
 ## 🟢 8. Процессы и сигналы
 
-| Команда | Что делает |
-|---|---|
-| `ps aux` | Все процессы |
-| `ps aux \| grep nginx` | Найти процесс |
-| `ps -ef --forest` | Дерево процессов |
-| `pgrep -a nginx` | PID и команда по имени |
-| `top` | Монитор в реальном времени |
-| `htop` | Удобный top (нужно установить) |
-| `kill PID` | Вежливо завершить (SIGTERM) |
-| `kill -9 PID` | 🔴 Убить принудительно (SIGKILL) |
-| `pkill -f "python app.py"` | Убить по шаблону командной строки |
-| `killall firefox` | Убить все процессы с именем |
-| `nice -n 10 cmd` | Запустить с пониженным приоритетом |
-| `renice -n 5 -p PID` | Изменить приоритет |
-| `lsof -p PID` | Открытые файлы процесса |
-| `lsof -i :8080` | Кто занял порт 8080 |
-| `strace -p PID` | 🟡 Системные вызовы процесса |
+`ps aux` — Все процессы
+```bash
+ps aux | grep gunicorn        # найти процесс по имени
+ps aux
+ps aux | head
+```
+
+`ps aux | grep nginx` — Найти процесс
+```bash
+ps aux | grep gunicorn        # найти процесс по имени
+ss -tulpn | grep 8080        # или короче:
+ps aux | grep nginx
+```
+
+`ps -ef --forest` — Дерево процессов
+```bash
+ps -ef --forest
+ps -ef | grep sshd
+```
+
+`pgrep -a nginx` — PID и команда по имени
+```bash
+pgrep -a python3              # PID всех процессов python3
+pgrep -a nginx
+pgrep -a python
+```
+
+`top` — Монитор в реальном времени
+```bash
+top
+top -u alice
+```
+
+`htop` — Удобный top (нужно установить)
+```bash
+htop
+htop -u alice
+```
+
+`kill PID` — Вежливо завершить (SIGTERM)
+```bash
+kill 1234                     # вежливо попросить завершиться (SIGTERM)
+kill -9 1234                  # 🔴 если не помогло: убить принудительно
+```
+
+`kill -9 PID` — 🔴 Убить принудительно (SIGKILL)
+```bash
+kill -9 1234                  # 🔴 если не помогло: убить принудительно
+kill 1234                     # вежливо попросить завершиться (SIGTERM)
+```
+
+`pkill -f "python app.py"` — Убить по шаблону командной строки
+```bash
+pkill -f "python app.py"      # убить по полному тексту команды
+pkill -f "celery worker"
+```
+
+`killall firefox` — Убить все процессы с именем
+```bash
+killall firefox
+killall -9 chrome
+```
+
+`nice -n 10 cmd` — Запустить с пониженным приоритетом
+```bash
+nice -n 10 ./backup.sh
+nice -n 10 tar -czf backup.tar.gz /data
+```
+
+`renice -n 5 -p PID` — Изменить приоритет
+```bash
+renice -n 5 -p 1234
+renice -n -5 -p $(pgrep nginx | head -1)
+```
+
+`lsof -p PID` — Открытые файлы процесса
+```bash
+lsof -p 1234
+lsof -p $$
+```
+
+`lsof -i :8080` — Кто занял порт 8080
+```bash
+lsof -i :8080
+lsof -i :443
+```
+
+`strace -p PID` — 🟡 Системные вызовы процесса
+```bash
+strace -p 1234
+strace -p 1234 -e openat
+```
 
 ### Фоновые задачи
 
@@ -822,100 +1231,214 @@ disown           # отвязать задачу от терминала
 | Разделить вертикально / горизонтально | `Ctrl+B %` / `Ctrl+B "` |
 | Переключить панель | `Ctrl+B` + стрелка |
 
-**Найти и завершить зависший процесс:**
-
-```bash
-$ pgrep -a python3              # PID всех процессов python3
-$ ps aux | grep gunicorn        # найти процесс по имени
-$ kill 1234                     # вежливо попросить завершиться (SIGTERM)
-$ kill -9 1234                  # 🔴 если не помогло: убить принудительно
-$ pkill -f "python app.py"      # убить по полному тексту команды
-```
-
-**Кто занял порт:**
-
-```bash
-$ ss -tulpn | grep 8080        # или короче:
-$ lsof -i :8080
-COMMAND  PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
-python3  1234 alice   3u  IPv4  12345      0t0  TCP *:8080 (LISTEN)
-```
-
-**Фоновая задача:**
-
-```bash
-$ ./backup.sh > /tmp/backup.log 2>&1 &   # запустить в фоне
-[1] 2042
-$ jobs
-[1]+  Running                 ./backup.sh > /tmp/backup.log 2>&1 &
-$ fg %1      # вернуть на передний план, Ctrl+C — прервать
-```
-
 ---
 
 ## 🟢 9. Информация о системе
 
-| Команда | Что делает |
-|---|---|
-| `uname -a` | Ядро и архитектура |
-| `cat /etc/os-release` | Дистрибутив и версия |
-| `hostnamectl` | Имя хоста, ОС, ядро |
-| `uptime` | Время работы и нагрузка (load average) |
-| `free -h` | Память и swap |
-| `nproc` | Количество ядер CPU |
-| `lscpu` | Подробно о процессоре |
-| `lsblk` | Диски и разделы |
-| `lspci` / `lsusb` | PCI / USB-устройства |
-| `sudo dmidecode -t memory` | Планки памяти |
-| `vmstat 1` | CPU, память, I/O каждую секунду |
-| `iostat -x 1` | Нагрузка на диски (пакет `sysstat`) |
-| `dmesg -T \| tail` | Сообщения ядра с датами |
-| `date` / `timedatectl` | Дата, время, часовой пояс |
-| `env` | Переменные окружения |
-| `echo $SHELL` | Текущая оболочка |
+`uname -a` — Ядро и архитектура
+```bash
+uname -a
+uname -r
+```
+
+`cat /etc/os-release` — Дистрибутив и версия
+```bash
+cat /etc/os-release
+grep -E '^(NAME|VERSION)=' /etc/os-release
+```
+
+`hostnamectl` — Имя хоста, ОС, ядро
+```bash
+hostnamectl
+hostnamectl set-hostname web-01
+```
+
+`uptime` — Время работы и нагрузка (load average)
+```bash
+uptime
+uptime -p
+uptime -s
+```
+
+`free -h` — Память и swap
+```bash
+free -h
+free -h -t
+```
+
+`nproc` — Количество ядер CPU
+```bash
+nproc && lsblk
+nproc
+nproc --all
+```
+
+`lscpu` — Подробно о процессоре
+```bash
+lscpu
+lscpu | grep -i "model name"
+```
+
+`lsblk` — Диски и разделы
+```bash
+nproc && lsblk
+lsblk
+lsblk -f
+```
+
+`lspci` — PCI / USB-устройства
+```bash
+lspci
+lspci | grep -i vga
+```
+
+`lsusb` — PCI / USB-устройства
+```bash
+lsusb
+lsusb -t
+```
+
+`sudo dmidecode -t memory` — Планки памяти
+```bash
+sudo dmidecode -t memory
+sudo dmidecode -t system | grep -i serial
+```
+
+`vmstat 1` — CPU, память, I/O каждую секунду
+```bash
+vmstat 1
+vmstat 1 5
+```
+
+`iostat -x 1` — Нагрузка на диски (пакет `sysstat`)
+```bash
+iostat -x 1
+iostat -x 1 5
+```
+
+`dmesg -T | tail` — Сообщения ядра с датами
+```bash
+dmesg -T | tail
+dmesg -T | grep -i error
+```
+
+`date` — Дата, время, часовой пояс
+```bash
+date
+date "+%Y-%m-%d %H:%M"
+```
+
+`timedatectl` — Дата, время, часовой пояс
+```bash
+timedatectl
+timedatectl set-timezone Europe/Moscow
+```
+
+`env` — Переменные окружения
+```bash
+env
+env | grep -i proxy
+```
+
+`echo $SHELL` — Текущая оболочка
+```bash
+echo $SHELL
+echo $USER
+echo $HOME
+```
 
 > 💡 **Load average** — три числа за 1, 5 и 15 минут. Если значение стабильно больше `nproc`, система перегружена.
-
-**Быстрая проверка сервера:**
-
-```bash
-$ uname -a
-Linux web-01 6.8.0-31-generic #31-Ubuntu SMP x86_64 GNU/Linux
-$ grep -E '^(NAME|VERSION)=' /etc/os-release
-NAME="Ubuntu"
-VERSION="24.04 LTS (Noble Numbat)"
-$ uptime
- 10:42:15 up 23 days,  load average: 0.12, 0.08, 0.05
-$ free -h
-               total        used        free
-Mem:            3.8Gi       1.2Gi       1.1Gi
-$ nproc && lsblk
-4
-NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
-sda      8:0    0   40G  0 disk
-└─sda1   8:1    0   40G  0 part /
-```
 
 ---
 
 ## 🟡 10. Диски и файловые системы
 
-| Команда | Что делает |
-|---|---|
-| `df -h` | Свободное место на разделах |
-| `df -i` | Свободные inode |
-| `du -sh *` | Размер каждого элемента в папке |
-| `du -h --max-depth=1 / \| sort -h` | Что занимает место в корне |
-| `ncdu /` | Интерактивный анализ места (установить) |
-| `lsblk -f` | Разделы с ФС и UUID |
-| `sudo blkid` | UUID разделов |
-| `sudo fdisk -l` | Таблицы разделов |
-| `sudo mount /dev/sdb1 /mnt` | Смонтировать |
-| `sudo umount /mnt` | Размонтировать |
-| `sudo mkfs.ext4 /dev/sdb1` | 🔴 Отформатировать в ext4 |
-| `sudo fsck /dev/sdb1` | Проверить ФС (только размонтированную!) |
-| `findmnt` | Дерево точек монтирования |
-| `cat /etc/fstab` | Автомонтирование при загрузке |
+`df -h` — Свободное место на разделах
+```bash
+df -h
+df -h /
+df -hT
+```
+
+`df -i` — Свободные inode
+```bash
+df -i
+df -i /
+```
+
+`du -sh *` — Размер каждого элемента в папке
+```bash
+du -sh /var/* 2>/dev/null | sort -h | tail -5
+du -sh *
+du -sh * | sort -h
+```
+
+`du -h --max-depth=1 / | sort -h` — Что занимает место в корне
+```bash
+du -sh /var/* 2>/dev/null | sort -h | tail -5
+du -h --max-depth=1 /var/log | sort -h | tail -3   # кто конкретно съел место в логах
+du -h --max-depth=1 / | sort -h
+```
+
+`ncdu /` — Интерактивный анализ места (установить)
+```bash
+ncdu /
+ncdu /var/log
+```
+
+`lsblk -f` — Разделы с ФС и UUID
+```bash
+lsblk -f                  # найти раздел: sdb1, без ФС или с меткой
+lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT
+```
+
+`sudo blkid` — UUID разделов
+```bash
+sudo blkid
+sudo blkid /dev/sda1
+```
+
+`sudo fdisk -l` — Таблицы разделов
+```bash
+sudo fdisk -l
+sudo fdisk -l /dev/sda
+```
+
+`sudo mount /dev/sdb1 /mnt` — Смонтировать
+```bash
+sudo mount /dev/sdb1 /mnt/usb
+sudo mount /dev/sdb1 /mnt
+```
+
+`sudo umount /mnt` — Размонтировать
+```bash
+sudo umount /mnt/usb      # 🔴 перед извлечением — обязательно размонтировать
+sudo umount /mnt
+```
+
+`sudo mkfs.ext4 /dev/sdb1` — 🔴 Отформатировать в ext4
+```bash
+sudo mkfs.ext4 /dev/sdb1
+sudo mkfs.ext4 -L data /dev/sdb1
+```
+
+`sudo fsck /dev/sdb1` — Проверить ФС (только размонтированную!)
+```bash
+sudo fsck /dev/sdb1
+sudo fsck -y /dev/sdb1
+```
+
+`findmnt` — Дерево точек монтирования
+```bash
+findmnt
+findmnt /
+```
+
+`cat /etc/fstab` — Автомонтирование при загрузке
+```bash
+cat /etc/fstab
+cat /etc/fstab | grep -v "^#"
+```
 
 ### Создать swap-файл на 2 ГБ
 
@@ -927,97 +1450,206 @@ sudo swapon /swapfile
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 ```
 
-**Где кончилось место:**
-
-```bash
-$ df -h
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/sda1        40G   36G  2.1G  95% /
-$ du -sh /var/* 2>/dev/null | sort -h | tail -5
-1.2G    /var/cache
-4.8G    /var/lib
-9.6G    /var/log
-$ du -h --max-depth=1 /var/log | sort -h | tail -3   # кто конкретно съел место в логах
-```
-
-**Смонтировать флешку:**
-
-```bash
-$ lsblk -f                  # найти раздел: sdb1, без ФС или с меткой
-$ sudo mount /dev/sdb1 /mnt/usb
-$ ls /mnt/usb
-$ sudo umount /mnt/usb      # 🔴 перед извлечением — обязательно размонтировать
-```
-
 ---
 
 ## 🟢 11. Сеть
 
-| Команда | Что делает |
-|---|---|
-| `ip a` | IP-адреса интерфейсов |
-| `ip r` | Таблица маршрутизации |
-| `ip link set eth0 up` | Включить интерфейс |
-| `ping -c 4 8.8.8.8` | Проверка связи |
-| `traceroute google.com` / `mtr google.com` | Маршрут до хоста |
-| `ss -tulpn` | Открытые порты и процессы (замена `netstat`) |
-| `curl -I https://example.com` | HTTP-заголовки |
-| `curl -O URL` | Скачать файл |
-| `wget -c URL` | Скачать с докачкой |
-| `curl ifconfig.me` | Внешний IP |
-| `dig example.com` | DNS-запрос |
-| `dig +short example.com MX` | MX-записи |
-| `nslookup example.com` | DNS (простой вариант) |
-| `host example.com` | DNS (ещё проще) |
-| `cat /etc/resolv.conf` | Используемые DNS-серверы |
-| `cat /etc/hosts` | Локальные имена хостов |
-| `nc -zv host 22` | Проверить, открыт ли порт |
-| `sudo tcpdump -i eth0 port 80` | 🟡 Перехват трафика |
-| `nmcli device wifi list` | Wi-Fi сети (NetworkManager) |
-
-**Проверить сеть на сервере:**
-
+`ip a` — IP-адреса интерфейсов
 ```bash
-$ ip a | grep "inet "
-    inet 192.168.1.50/24 brd 192.168.1.255 scope global eth0
-$ ping -c 4 8.8.8.8        # связь есть, потерь 0%
-$ ss -tulpn | grep nginx   # nginx слушает :80 и :443
-$ curl -I https://example.com | head -3   # HTTP/2 200 — сайт отвечает
-$ dig +short example.com   # 93.184.216.34
-$ curl ifconfig.me         # внешний IP сервера
+ip a | grep "inet "
+ip a
+ip a show eth0
 ```
 
-**Проверить, открыт ли порт:**
-
+`ip r` — Таблица маршрутизации
 ```bash
-$ nc -zv db.internal 5432
-Connection to db.internal (10.0.0.8) 5432 port [tcp/postgresql] succeeded!
-$ nc -zv db.internal 5432 || echo "порт закрыт"   # если не отвечает
+ip r
+ip r show default
+```
+
+`ip link set eth0 up` — Включить интерфейс
+```bash
+ip link set eth0 up
+ip link set eth0 down
+```
+
+`ping -c 4 8.8.8.8` — Проверка связи
+```bash
+ping -c 4 8.8.8.8        # связь есть, потерь 0%
+ping -c 4 google.com
+```
+
+`traceroute google.com` — Маршрут до хоста
+```bash
+traceroute google.com
+traceroute -n 8.8.8.8
+```
+
+`mtr google.com` — Маршрут до хоста
+```bash
+mtr google.com
+mtr --report google.com
+```
+
+`ss -tulpn` — Открытые порты и процессы (замена `netstat`)
+```bash
+ss -tulpn | grep nginx   # nginx слушает :80 и :443
+ss -tulpn
+ss -tulpn | grep 8080
+```
+
+`curl -I https://example.com` — HTTP-заголовки
+```bash
+curl -I https://example.com | head -3   # HTTP/2 200 — сайт отвечает
+curl -I https://example.com
+curl -I https://google.com
+```
+
+`curl -O URL` — Скачать файл
+```bash
+curl -O https://example.com/file.zip
+curl -O https://mirror.example.com/ubuntu.iso
+```
+
+`wget -c URL` — Скачать с докачкой
+```bash
+wget -c https://example.com/file.zip
+wget https://example.com/file.tar.gz
+```
+
+`curl ifconfig.me` — Внешний IP
+```bash
+curl ifconfig.me         # внешний IP сервера
+curl -s ifconfig.me
+```
+
+`dig example.com` — DNS-запрос
+```bash
+dig +short example.com   # 93.184.216.34
+dig example.com
+dig google.com
+```
+
+`dig +short example.com MX` — MX-записи
+```bash
+dig +short example.com   # 93.184.216.34
+dig +short example.com MX
+dig +short google.com A
+```
+
+`nslookup example.com` — DNS (простой вариант)
+```bash
+nslookup example.com
+nslookup google.com 8.8.8.8
+```
+
+`host example.com` — DNS (ещё проще)
+```bash
+host example.com
+host -t MX google.com
+```
+
+`cat /etc/resolv.conf` — Используемые DNS-серверы
+```bash
+cat /etc/resolv.conf
+cat /etc/resolv.conf | grep nameserver
+```
+
+`cat /etc/hosts` — Локальные имена хостов
+```bash
+cat /etc/hosts
+cat /etc/hosts | grep -v "^#"
+```
+
+`nc -zv host 22` — Проверить, открыт ли порт
+```bash
+nc -zv db.internal 5432
+nc -zv db.internal 5432 || echo "порт закрыт"   # если не отвечает
+```
+
+`sudo tcpdump -i eth0 port 80` — 🟡 Перехват трафика
+```bash
+sudo tcpdump -i eth0 port 80
+sudo tcpdump -i eth0 -c 10
+```
+
+`nmcli device wifi list` — Wi-Fi сети (NetworkManager)
+```bash
+nmcli device wifi list
+nmcli device status
 ```
 
 ---
 
 ## 🟢 12. SSH, SCP, rsync
 
+`ssh user@host` — подключиться к серверу
 ```bash
-ssh user@host                          # подключиться
-ssh -p 2222 user@host                  # на другой порт
-ssh -i ~/.ssh/key user@host            # с конкретным ключом
-ssh-keygen -t ed25519 -C "me@mail"     # создать ключ (современный тип)
-ssh-copy-id user@host                  # скопировать публичный ключ на сервер
-ssh user@host 'df -h'                  # выполнить команду удалённо
+ssh user@host
+ssh -p 2222 user@host
+ssh -i ~/.ssh/key user@host
+```
 
-scp file.txt user@host:/tmp/           # копировать на сервер
-scp user@host:/var/log/app.log .       # скачать с сервера
-scp -r dir/ user@host:~/               # папку
+`ssh-keygen -t ed25519 -C "me@mail"` — создать пару ключей
+```bash
+ssh-keygen -t ed25519 -C "me@mail"
+ssh-keygen -t ed25519 -C "deploy@server" -f ~/.ssh/prod
+```
 
-rsync -avz dir/ user@host:~/dir/       # синхронизация (только изменения)
-rsync -avz --delete src/ dst/          # 🔴 удалить в dst то, чего нет в src
-rsync -avzP big.iso user@host:~        # с прогрессом и докачкой
+`ssh-copy-id user@host` — скопировать публичный ключ на сервер
+```bash
+ssh-copy-id user@host
+ssh-copy-id -i ~/.ssh/prod.pub deploy@203.0.113.10
+```
 
-ssh -L 8080:localhost:80 user@host     # 🟡 проброс порта: локальный 8080 → удалённый 80
-ssh -D 1080 user@host                  # 🟡 SOCKS-прокси
-ssh -J jump@bastion user@internal      # 🟡 через промежуточный хост
+`ssh user@host 'df -h'` — выполнить команду удалённо, не входя
+```bash
+ssh user@host 'df -h'
+ssh deploy@203.0.113.10 'df -h / && systemctl is-active nginx'
+```
+
+`scp file.txt user@host:/tmp/` — скопировать файл на сервер
+```bash
+scp file.txt user@host:/tmp/
+scp deploy@203.0.113.10:/var/backups/db.sql.gz ~/backups/
+scp -r dir/ user@host:~/
+```
+
+`scp user@host:/var/log/app.log .` — скачать файл с сервера
+```bash
+scp user@host:/var/log/app.log .
+scp user@host:/etc/nginx/nginx.conf .
+```
+
+`scp -r dir/ user@host:~/` — скопировать папку
+```bash
+scp -r dir/ user@host:~/
+scp -r deploy@203.0.113.10:/var/www/shop ~/projects/
+```
+
+`rsync -avz dir/ user@host:~/dir/` — синхронизировать папку (только изменения)
+```bash
+rsync -avz dir/ user@host:~/dir/
+rsync -avz ~/projects/shop/ deploy@203.0.113.10:~/shop/
+```
+
+`rsync -avz --delete src/ dst/` — 🔴 синхронизировать и удалить в dst то, чего нет в src
+```bash
+rsync -avz --delete src/ dst/
+rsync -avz --delete ~/projects/shop/ deploy@203.0.113.10:~/shop/
+```
+
+`rsync -avzP big.iso user@host:~` — с прогрессом и докачкой
+```bash
+rsync -avzP big.iso user@host:~
+rsync -avzP ubuntu.iso deploy@203.0.113.10:~/
+```
+
+`ssh -L 8080:localhost:80 user@host` — проброс порта: локальный 8080 → удалённый 80
+```bash
+ssh -L 8080:localhost:80 user@host
+ssh -D 1080 user@host
+ssh -J jump@bastion user@internal
 ```
 
 ### `~/.ssh/config` — короткие алиасы
@@ -1034,126 +1666,265 @@ Host prod
 
 > 💡 У `rsync` важен слеш в конце: `dir/` — содержимое папки, `dir` — сама папка.
 
-**Забрать бэкап с сервера:**
-
-```bash
-$ scp deploy@203.0.113.10:/var/backups/db.sql.gz ~/backups/
-db.sql.gz                        100%  184MB  11.2MB/s   00:16
-$ scp -r deploy@203.0.113.10:/var/www/shop ~/projects/   # папку целиком
-```
-
-**Синхронизация rsync — только изменения:**
-
-```bash
-$ rsync -avz ~/projects/shop/ deploy@203.0.113.10:~/shop/
-sending incremental file list
-./
-app.py
-sent 12,408 bytes  received 35 bytes  24,886.00 bytes/sec
-```
-
-**Быстрая команда на сервере без входа:**
-
-```bash
-$ ssh deploy@203.0.113.10 'df -h / && systemctl is-active nginx'
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/sda1        40G   36G  2.1G  95% /
-active
-```
-
 ---
 
 ## 🟢 13. Архивы и сжатие
 
-| Команда | Что делает |
-|---|---|
-| `tar -czvf arch.tar.gz dir/` | Создать `.tar.gz` |
-| `tar -xzvf arch.tar.gz` | Распаковать `.tar.gz` |
-| `tar -xzvf arch.tar.gz -C /opt` | Распаковать в папку |
-| `tar -tzvf arch.tar.gz` | Посмотреть содержимое |
-| `tar -cJvf arch.tar.xz dir/` | `.tar.xz` (сильнее сжатие) |
-| `tar -xf archive.tar.*` | Распаковать любой tar (формат определится сам) |
-| `zip -r arch.zip dir/` | Создать zip |
-| `unzip arch.zip -d dir/` | Распаковать zip |
-| `gzip file` / `gunzip file.gz` | Сжать / распаковать файл |
-| `zcat file.gz` | Прочитать сжатый файл без распаковки |
-| `7z x arch.7z` | Распаковать 7z (пакет `p7zip`) |
+`tar -czvf arch.tar.gz dir/` — Создать `.tar.gz`
+```bash
+tar -czvf shop-2026-12-07.tar.gz ~/projects/shop/
+tar -czvf shop-2026-12-07.tar.gz ~/projects/shop
+tar -czvf backup.tar.gz /etc/nginx
+```
+
+`tar -xzvf arch.tar.gz` — Распаковать `.tar.gz`
+```bash
+tar -xzvf arch.tar.gz
+tar -xzvf backup.tar.gz -C /tmp
+```
+
+`tar -xzvf arch.tar.gz -C /opt` — Распаковать в папку
+```bash
+tar -xzvf shop-2026-12-07.tar.gz -C /tmp/restore/   # в конкретную папку
+tar -xzvf arch.tar.gz -C /opt
+tar -xzvf shop.tar.gz -C /var/www
+```
+
+`tar -tzvf arch.tar.gz` — Посмотреть содержимое
+```bash
+tar -tzvf shop-2026-12-07.tar.gz | head -5   # посмотреть, что внутри, не распаковывая
+tar -tzvf arch.tar.gz
+tar -tzf backup.tar.gz | head
+```
+
+`tar -cJvf arch.tar.xz dir/` — `.tar.xz` (сильнее сжатие)
+```bash
+tar -cJvf arch.tar.xz dir/
+tar -cJvf backup.tar.xz /etc
+```
+
+`tar -xf archive.tar.*` — Распаковать любой tar (формат определится сам)
+```bash
+tar -xf archive.tar.xz                              # формат определяется сам
+tar -xf archive.tar.gz
+tar -xf data.tar.xz -C /opt
+```
+
+`zip -r arch.zip dir/` — Создать zip
+```bash
+zip -r arch.zip dir/
+zip -r site.zip /var/www/html
+```
+
+`unzip arch.zip -d dir/` — Распаковать zip
+```bash
+unzip site.zip -d /var/www/                         # zip-архив
+unzip arch.zip -d dir/
+unzip site.zip -d /tmp/site
+```
+
+`gzip file` — Сжать / распаковать файл
+```bash
+gzip file.log
+gzip -k report.txt
+```
+
+`gunzip file.gz` — Сжать / распаковать файл
+```bash
+gunzip file.log.gz
+gunzip -k archive.gz
+```
+
+`zcat file.gz` — Прочитать сжатый файл без распаковки
+```bash
+zcat app.log.gz | grep ERROR                        # прочитать сжатый лог без распаковки
+zcat file.log.gz
+```
+
+`7z x arch.7z` — Распаковать 7z (пакет `p7zip`)
+```bash
+7z x arch.7z
+7z x backup.7z -o/tmp/restore
+```
 
 **Как запомнить ключи tar:** `c` — create, `x` — extract, `t` — list, `z` — gzip, `J` — xz, `j` — bzip2, `v` — verbose, `f` — file.
-
-**Архив проекта:**
-
-```bash
-$ tar -czvf shop-2026-12-07.tar.gz ~/projects/shop/
-projects/shop/
-projects/shop/app.py
-$ ls -lh shop-2026-12-07.tar.gz
--rw-r--r-- 1 alice alice 4.2M Dec  7 23:00 shop-2026-12-07.tar.gz
-$ tar -tzvf shop-2026-12-07.tar.gz | head -5   # посмотреть, что внутри, не распаковывая
-```
-
-**Распаковать:**
-
-```bash
-$ tar -xzvf shop-2026-12-07.tar.gz -C /tmp/restore/   # в конкретную папку
-$ tar -xf archive.tar.xz                              # формат определяется сам
-$ unzip site.zip -d /var/www/                         # zip-архив
-$ zcat app.log.gz | grep ERROR                        # прочитать сжатый лог без распаковки
-```
 
 ---
 
 ## 🟢 14. Пакетные менеджеры (apt, dnf, pacman)
 
-| Действие | Debian / Ubuntu | Fedora / RHEL | Arch |
-|---|---|---|---|
-| Обновить списки | `apt update` | `dnf check-update` | `pacman -Sy` |
-| Обновить систему | `apt upgrade` | `dnf upgrade` | `pacman -Syu` |
-| Установить | `apt install pkg` | `dnf install pkg` | `pacman -S pkg` |
-| Удалить | `apt remove pkg` | `dnf remove pkg` | `pacman -R pkg` |
-| Удалить с конфигами | `apt purge pkg` | — | `pacman -Rns pkg` |
-| Поиск | `apt search pkg` | `dnf search pkg` | `pacman -Ss pkg` |
-| Информация | `apt show pkg` | `dnf info pkg` | `pacman -Si pkg` |
-| Установленные | `apt list --installed` | `dnf list installed` | `pacman -Q` |
-| Чей это файл | `dpkg -S /bin/ls` | `rpm -qf /bin/ls` | `pacman -Qo /bin/ls` |
-| Убрать лишнее | `apt autoremove` | `dnf autoremove` | `pacman -Rns $(pacman -Qdtq)` |
-| Установить файл | `dpkg -i pkg.deb` | `dnf install ./pkg.rpm` | `pacman -U pkg.tar.zst` |
+`sudo apt update` — обновить списки пакетов
+```bash
+sudo apt update
+dnf check-update
+pacman -Sy
+```
+
+`sudo apt upgrade` — обновить систему
+```bash
+sudo apt upgrade
+dnf upgrade
+pacman -Syu
+```
+
+`sudo apt install htop` — установить пакет
+```bash
+sudo apt install -y htop
+sudo dnf install htop
+sudo pacman -S htop
+```
+
+`sudo apt remove htop` — удалить пакет
+```bash
+sudo apt remove htop
+dnf remove htop
+pacman -R htop
+```
+
+`sudo apt purge htop` — удалить пакет вместе с конфигами
+```bash
+sudo apt purge htop
+pacman -Rns htop
+```
+
+`apt search htop` — найти пакет по слову
+```bash
+apt search htop
+dnf search htop
+pacman -Ss htop
+```
+
+`apt show htop` — информация о пакете
+```bash
+apt show htop
+dnf info htop
+pacman -Si htop
+```
+
+`apt list --installed` — список установленных пакетов
+```bash
+apt list --installed
+dnf list installed
+pacman -Q
+```
+
+`dpkg -S /bin/ls` — из какого пакета этот файл
+```bash
+dpkg -S /usr/bin/htop
+rpm -qf /bin/ls
+pacman -Qo /bin/ls
+```
+
+`sudo apt autoremove` — убрать лишние зависимости
+```bash
+sudo apt autoremove
+dnf autoremove
+pacman -Rns $(pacman -Qdtq)
+```
+
+`sudo dpkg -i htop.deb` — установить пакет из файла
+```bash
+sudo dpkg -i htop.deb
+dnf install ./pkg.rpm
+pacman -U pkg.tar.zst
+```
 
 Также: `snap install pkg`, `flatpak install flathub app`, `zypper install pkg` (openSUSE), `apk add pkg` (Alpine).
-
-**Поставить и убрать программу (Ubuntu):**
-
-```bash
-$ sudo apt update && sudo apt install -y htop    # сначала обновить списки, потом ставить
-$ htop --version
-htop 3.2.2
-$ apt search htop                                # поискать пакеты по слову
-$ apt show htop | grep -E "Description|Version"  # что это за пакет
-$ sudo apt remove htop && sudo apt autoremove    # удалить и убрать зависимости-хвосты
-$ dpkg -S /usr/bin/htop                          # из какого пакета этот файл
-htop: /usr/bin/htop
-```
 
 ---
 
 ## 🟢 15. Systemd и службы
 
-| Команда | Что делает |
-|---|---|
-| `systemctl status nginx` | Статус службы |
-| `sudo systemctl start nginx` | Запустить |
-| `sudo systemctl stop nginx` | Остановить |
-| `sudo systemctl restart nginx` | Перезапустить |
-| `sudo systemctl reload nginx` | Перечитать конфиг без остановки |
-| `sudo systemctl enable --now nginx` | Включить автозапуск и запустить |
-| `sudo systemctl disable nginx` | Выключить автозапуск |
-| `systemctl is-active nginx` | Работает ли служба |
-| `systemctl list-units --type=service --state=running` | Работающие службы |
-| `systemctl --failed` | Упавшие службы |
-| `sudo systemctl daemon-reload` | Перечитать unit-файлы после правки |
-| `systemctl list-timers` | Таймеры (альтернатива cron) |
-| `systemd-analyze blame` | Что тормозит загрузку |
-| `sudo reboot` / `sudo poweroff` | Перезагрузка / выключение |
+`systemctl status nginx` — Статус службы
+```bash
+systemctl status nginx --no-pager | head -8
+systemctl status nginx
+systemctl status sshd
+```
+
+`sudo systemctl start nginx` — Запустить
+```bash
+sudo systemctl start nginx
+sudo systemctl start sshd
+```
+
+`sudo systemctl stop nginx` — Остановить
+```bash
+sudo systemctl stop nginx
+sudo systemctl stop apache2
+```
+
+`sudo systemctl restart nginx` — Перезапустить
+```bash
+sudo systemctl restart nginx
+sudo systemctl restart sshd
+```
+
+`sudo systemctl reload nginx` — Перечитать конфиг без остановки
+```bash
+sudo systemctl reload nginx    # после правки конфига: без остановки, соединения не рвутся
+sudo systemctl reload sshd
+```
+
+`sudo systemctl enable --now nginx` — Включить автозапуск и запустить
+```bash
+sudo systemctl enable --now nginx   # enable + start одной командой
+sudo systemctl enable nginx
+```
+
+`sudo systemctl disable nginx` — Выключить автозапуск
+```bash
+sudo systemctl disable nginx
+sudo systemctl disable apache2
+```
+
+`systemctl is-active nginx` — Работает ли служба
+```bash
+systemctl is-active nginx
+systemctl is-active sshd
+```
+
+`systemctl list-units --type=service --state=running` — Работающие службы
+```bash
+systemctl list-units --type=service --state=running
+systemctl list-units --type=service --state=failed
+```
+
+`systemctl --failed` — Упавшие службы
+```bash
+systemctl --failed                  # есть ли упавшие службы
+systemctl --failed --type=service
+```
+
+`sudo systemctl daemon-reload` — Перечитать unit-файлы после правки
+```bash
+sudo systemctl daemon-reload
+sudo systemctl daemon-reload && sudo systemctl restart nginx
+```
+
+`systemctl list-timers` — Таймеры (альтернатива cron)
+```bash
+systemctl list-timers
+systemctl list-timers --all
+```
+
+`systemd-analyze blame` — Что тормозит загрузку
+```bash
+systemd-analyze blame
+systemd-analyze blame | head
+```
+
+`sudo reboot` — Перезагрузка / выключение
+```bash
+sudo reboot
+sudo reboot now
+```
+
+`sudo poweroff` — Перезагрузка / выключение
+```bash
+sudo poweroff
+sudo shutdown -h now
+```
 
 ### Своя служба: `/etc/systemd/system/myapp.service`
 
@@ -1176,43 +1947,72 @@ WantedBy=multi-user.target
 sudo systemctl daemon-reload && sudo systemctl enable --now myapp
 ```
 
-**nginx не стартует — цикл диагностики:**
-
-```bash
-$ systemctl is-active nginx
-inactive
-$ sudo systemctl start nginx
-$ systemctl status nginx --no-pager | head -8
-● nginx.service - A high performance web server
-   Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled)
-   Active: active (running) since Mon 2026-12-07 10:15:00 UTC; 2s ago
-$ sudo systemctl reload nginx    # после правки конфига: без остановки, соединения не рвутся
-```
-
-**Включить автозапуск:**
-
-```bash
-$ sudo systemctl enable --now nginx   # enable + start одной командой
-Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service → /usr/lib/systemd/system/nginx.service.
-$ systemctl --failed                  # есть ли упавшие службы
-```
-
 ---
 
 ## 🟢 16. Логи и journalctl
 
-| Команда | Что делает |
-|---|---|
-| `journalctl -u nginx` | Логи службы |
-| `journalctl -u nginx -f` | Следить в реальном времени |
-| `journalctl -u nginx --since "1 hour ago"` | За последний час |
-| `journalctl --since today` | За сегодня |
-| `journalctl -b` | С момента последней загрузки |
-| `journalctl -b -1` | Предыдущая загрузка (после сбоя) |
-| `journalctl -p err` | Только ошибки |
-| `journalctl -n 100 --no-pager` | Последние 100 строк |
-| `journalctl --disk-usage` | Сколько места занимают логи |
-| `sudo journalctl --vacuum-size=500M` | Урезать логи до 500 МБ |
+`journalctl -u nginx` — Логи службы
+```bash
+journalctl -u nginx --since "10 minutes ago" -p err
+journalctl -u nginx -f        # следить за новыми записями, Ctrl+C — выйти
+```
+
+`journalctl -u nginx -f` — Следить в реальном времени
+```bash
+journalctl -u nginx -f        # следить за новыми записями, Ctrl+C — выйти
+journalctl -u sshd -f
+```
+
+`journalctl -u nginx --since "1 hour ago"` — За последний час
+```bash
+journalctl -u nginx --since "10 minutes ago" -p err
+journalctl -u nginx --since "1 hour ago"
+journalctl -u nginx --since "2026-12-07 10:00"
+```
+
+`journalctl --since today` — За сегодня
+```bash
+journalctl --since today
+journalctl --since "2026-12-07"
+```
+
+`journalctl -b` — С момента последней загрузки
+```bash
+journalctl -b
+journalctl -b -p err
+```
+
+`journalctl -b -1` — Предыдущая загрузка (после сбоя)
+```bash
+journalctl -b -1
+journalctl -b -1 -p err
+```
+
+`journalctl -p err` — Только ошибки
+```bash
+journalctl -b -p err | tail   # ошибки с момента загрузки
+journalctl -p err
+journalctl -p warning --since today
+```
+
+`journalctl -n 100 --no-pager` — Последние 100 строк
+```bash
+journalctl -n 100 --no-pager
+journalctl -n 50 -u nginx --no-pager
+```
+
+`journalctl --disk-usage` — Сколько места занимают логи
+```bash
+sudo journalctl --disk-usage
+journalctl --disk-usage
+journalctl --disk-usage --no-pager
+```
+
+`sudo journalctl --vacuum-size=500M` — Урезать логи до 500 МБ
+```bash
+sudo journalctl --vacuum-size=500M
+sudo journalctl --vacuum-time=7d
+```
 
 **Классические логи в `/var/log/`:**
 
@@ -1223,24 +2023,6 @@ $ systemctl --failed                  # есть ли упавшие служб�
 | `kern.log` | Ядро |
 | `dpkg.log` | Установка пакетов |
 | `nginx/`, `apache2/` | Веб-сервер |
-
-**Почему не стартовал nginx:**
-
-```bash
-$ journalctl -u nginx --since "10 minutes ago" -p err
-Dec 07 10:14:22 web-01 nginx[1821]: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)
-$ journalctl -u nginx -f        # следить за новыми записями, Ctrl+C — выйти
-$ journalctl -b -p err | tail   # ошибки с момента загрузки
-```
-
-**Классика без systemd:**
-
-```bash
-$ tail -n 50 /var/log/nginx/error.log
-$ grep "Failed password" /var/log/auth.log | tail -5   # кто ломился по SSH
-$ sudo journalctl --disk-usage
-Archived and active journals take up 1.2G on disk.
-```
 
 ---
 
@@ -1271,62 +2053,178 @@ awk '{print NF}' file                     # число колонок в стр�
 
 ### Остальные инструменты
 
-| Команда | Что делает |
-|---|---|
-| `cut -d, -f1,3 file.csv` | Колонки 1 и 3 из CSV |
-| `sort file` | Сортировка |
-| `sort -n` / `sort -h` | Числовая / по размерам (1K, 2M) |
-| `sort -rn -k2` | По 2-й колонке, по убыванию |
-| `uniq` | Убрать соседние дубли (сначала `sort`!) |
-| `sort \| uniq -c \| sort -rn` | Частотный словарь |
-| `tr 'a-z' 'A-Z'` | Заменить символы (в верхний регистр) |
-| `tr -d '\r'` | Убрать Windows-переводы строк |
-| `paste a b` | Склеить файлы по колонкам |
-| `column -t` | Выровнять в таблицу |
-| `tee file` | Вывести на экран и записать в файл |
-| `jq '.items[].name' data.json` | Разбор JSON |
-
-**Остальные инструменты — вживую:**
-
+`cut -d, -f1,3 file.csv` — Колонки 1 и 3 из CSV
 ```bash
-$ cut -d, -f1,3 users.csv | head -3   # имя и город из CSV
-alice,Chicago
-bob,Berlin
-$ sort access.log | uniq -c | sort -rn | head -3   # топ-3 повторяющихся строк
-   1842 192.168.1.10 - - [07/Dec/2026
-    931 10.0.0.5 - - [07/Dec/2026
-$ echo "hello world" | tr 'a-z' 'A-Z'   # HELLO WORLD
-$ cat data.json | jq '.items[].name'     # имена из JSON-массива
+cut -d, -f1,3 users.csv | head -3   # имя и город из CSV
+cut -d, -f1,3 users.csv
+cut -d: -f1 /etc/passwd
 ```
 
-**sed и awk — пара живых примеров:**
-
+`sort file` — Сортировка
 ```bash
-$ sed -i.bak 's/DEBUG=false/DEBUG=true/' app.conf   # поправить конфиг, оригинал — в app.conf.bak
-$ awk -F: '$3 >= 1000 {print $1}' /etc/passwd       # обычные пользователи (UID от 1000)
-$ awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5   # топ-5 IP в логе
+sort access.log | uniq -c | sort -rn | head -3   # топ-3 повторяющихся строк
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5   # топ-5 IP в логе
+sort names.txt
+```
+
+`sort -n` — Числовая / по размерам (1K, 2M)
+```bash
+sort -n numbers.txt
+sort -n -k2 data.txt
+```
+
+`sort -h` — Числовая / по размерам (1K, 2M)
+```bash
+sort -h sizes.txt
+du -sh * | sort -h
+```
+
+`sort -rn -k2` — По 2-й колонке, по убыванию
+```bash
+sort -rn -k2 stats.txt
+sort -t: -k3 -n /etc/passwd
+```
+
+`uniq` — Убрать соседние дубли (сначала `sort`!)
+```bash
+uniq names.txt
+sort names.txt | uniq
+```
+
+`sort | uniq -c | sort -rn` — Частотный словарь
+```bash
+sort access.log | uniq -c | sort -rn | head -3   # топ-3 повторяющихся строк
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5   # топ-5 IP в логе
+sort access.log | uniq -c | sort -rn
+```
+
+`tr 'a-z' 'A-Z'` — Заменить символы (в верхний регистр)
+```bash
+echo "hello world" | tr 'a-z' 'A-Z'   # HELLO WORLD
+tr 'a-z' 'A-Z' < file.txt
+```
+
+`tr -d '\r'` — Убрать Windows-переводы строк
+```bash
+tr -d '\r' < file.txt
+tr -d ' ' < file.txt
+```
+
+`paste a b` — Склеить файлы по колонкам
+```bash
+paste a.txt b.txt
+paste -d, a.csv b.csv
+```
+
+`column -t` — Выровнять в таблицу
+```bash
+column -t table.txt
+mount | column -t
+```
+
+`tee file` — Вывести на экран и записать в файл
+```bash
+echo "test" | tee file.txt
+./script.sh | tee output.log
+```
+
+`jq '.items[].name' data.json` — Разбор JSON
+```bash
+cat data.json | jq '.items[].name'     # имена из JSON-массива
+jq '.name' user.json
 ```
 
 ---
 
 ## 🟢 18. Перенаправление, пайпы, xargs
 
-| Синтаксис | Что делает |
-|---|---|
-| `cmd > file` | stdout в файл (перезаписать) |
-| `cmd >> file` | stdout в файл (дописать) |
-| `cmd 2> err.log` | stderr в файл |
-| `cmd > out.log 2>&1` | stdout и stderr в один файл |
-| `cmd &> out.log` | То же, короче (bash) |
-| `cmd > /dev/null 2>&1` | Полностью заглушить вывод |
-| `cmd < file` | Файл на вход |
-| `cmd1 \| cmd2` | Вывод первой на вход второй |
-| `cmd1 && cmd2` | Вторая — только если первая успешна |
-| `cmd1 \|\| cmd2` | Вторая — только если первая упала |
-| `cmd1 ; cmd2` | Выполнить по очереди в любом случае |
-| `$(cmd)` | Подставить вывод команды |
-| `<(cmd)` | Вывод команды как файл: `diff <(ls a) <(ls b)` |
+`df -h > disk.txt` — stdout в файл (перезаписать)
+```bash
+df -h > disk.txt
+ls -la > files.txt
+echo "hello" > hello.txt
+```
 
+`echo "строка" >> notes.txt` — stdout в файл (дописать)
+```bash
+echo "новая строка" >> notes.txt
+./backup.sh >> /var/log/backup.log 2>&1
+date >> log.txt
+```
+
+`./app 2> err.log` — stderr в файл
+```bash
+./app 2> err.log
+make 2> build-errors.log
+ls /nonexistent 2> err.log
+```
+
+`./backup.sh > /var/log/backup.log 2>&1` — stdout и stderr в один файл
+```bash
+./backup.sh > /var/log/backup.log 2>&1
+./deploy.sh > deploy.log 2>&1
+```
+
+`./app &> out.log` — то же, короче (bash)
+```bash
+./app &> out.log
+make &> build.log
+```
+
+`apt update > /dev/null 2>&1` — полностью заглушить вывод
+```bash
+apt update > /dev/null 2>&1 && echo ok
+ping -c 1 host > /dev/null 2>&1
+```
+
+`sort < names.txt` — файл на вход (stdin)
+```bash
+sort < names.txt
+mysql mydb < dump.sql
+grep ERROR < app.log
+```
+
+`grep ERROR app.log | wc -l` — вывод первой команды на вход второй
+```bash
+grep ERROR app.log | wc -l
+ps aux | grep nginx
+ls -la | head
+```
+
+`cd /var/www && git pull` — вторая команда только если первая успешна
+```bash
+cd /var/www && git pull
+apt update && apt upgrade -y
+./build.sh && ./deploy.sh
+```
+
+`ping -c 1 host || echo "нет связи"` — вторая команда только если первая упала
+```bash
+ping -c 1 host || echo "нет связи"
+command -v jq || sudo apt install -y jq
+```
+
+`cd /tmp ; ls` — выполнить по очереди в любом случае
+```bash
+cd /tmp ; ls
+echo start ; ./job.sh ; echo done
+```
+
+`echo "Сегодня $(date +%F)"` — подставить вывод команды
+```bash
+echo "Сегодня $(date +%F)"
+tar -czf backup-$(date +%F).tar.gz /etc
+echo "Файлов: $(ls | wc -l)"
+```
+
+`diff <(ls a) <(ls b)` — вывод команды как файл
+```bash
+diff <(ls ~/photos) <(ls /mnt/backup/photos)
+diff <(ls a) <(ls b)
+comm <(sort a.txt) <(sort b.txt)
+```
+
+`cat urls.txt | xargs -n1 curl -sO` — выполнить команду для каждого аргумента
 ```bash
 cat urls.txt | xargs -n1 curl -sO                 # по одному аргументу
 find . -name "*.log" -print0 | xargs -0 rm         # безопасно с пробелами в именах
@@ -1334,17 +2232,6 @@ cat hosts | xargs -P4 -I{} ping -c1 {}             # 4 параллельных 
 ```
 
 **Потоки:** `0` — stdin, `1` — stdout, `2` — stderr.
-
-**Примеры из жизни:**
-
-```bash
-$ ./backup.sh > /var/log/backup.log 2>&1   # весь вывод (и ошибки) — в файл
-$ ./backup.sh >> /var/log/backup.log 2>&1  # то же, но дописать, а не стереть старое
-$ apt update > /dev/null 2>&1 && echo ok   # тихо: вывод не нужен, важен только результат
-$ grep ERROR app.log | wc -l               # сколько строк с ошибками
-$ diff <(ls ~/photos) <(ls /mnt/backup/photos)   # сравнить две папки без временных файлов
-$ echo "db-01" | xargs -I{} ssh {} 'uptime'      # uptime на сервере из списка
-```
 
 ---
 
@@ -1366,21 +2253,86 @@ chmod +x script.sh && ./script.sh Linux
 
 ### Переменные
 
-| Синтаксис | Значение |
-|---|---|
-| `VAR=value` | Присвоить (без пробелов вокруг `=`!) |
-| `export VAR=value` | Сделать доступной дочерним процессам |
-| `$VAR` / `"${VAR}"` | Использовать (всегда в кавычках) |
-| `$0` | Имя скрипта |
-| `$1`…`$9` | Аргументы |
-| `$#` | Количество аргументов |
-| `$@` | Все аргументы |
-| `$?` | Код выхода последней команды (0 = успех) |
-| `$$` | PID текущего процесса |
-| `${VAR:-def}` | Значение по умолчанию |
-| `${#VAR}` | Длина строки |
-| `${FILE%.txt}` | Отрезать суффикс |
-| `$((a + b))` | Арифметика |
+`VAR=value` — присвоить (без пробелов вокруг `=`!)
+```bash
+NAME="Alice"
+PORT=8080
+DEBUG=1
+```
+
+`export VAR=value` — сделать переменную доступной дочерним процессам
+```bash
+export PATH="$HOME/bin:$PATH"
+export EDITOR=nano
+```
+
+`"$VAR"` — использовать переменную (всегда в кавычках)
+```bash
+echo "Привет, $NAME!"
+echo "${NAME:-гость}"
+echo "$HOME"
+```
+
+`$0` — имя скрипта
+```bash
+echo "Запущен: $0"
+echo $0
+```
+
+`$1` — первый аргумент
+```bash
+./deploy.sh prod
+echo "Первый аргумент: $1"
+```
+
+`$#` — количество аргументов
+```bash
+echo "Аргументов: $#"
+[[ $# -eq 0 ]] && echo "нет аргументов"
+```
+
+`$@` — все аргументы
+```bash
+echo "$@"
+for arg in "$@"; do echo "$arg"; done
+```
+
+`$?` — код выхода последней команды (0 = успех)
+```bash
+echo $?
+./deploy.sh; echo $?
+```
+
+`$$` — PID текущего процесса
+```bash
+echo "Я — процесс $$"
+echo $$ > /tmp/my.pid
+```
+
+`${VAR:-def}` — значение по умолчанию
+```bash
+echo "${NAME:-гость}"
+echo "${PORT:-8080}"
+```
+
+`${#VAR}` — длина строки
+```bash
+echo "${#NAME}"
+FILE="archive.tar.gz"; echo "${#FILE}"
+```
+
+`${FILE%.txt}` — отрезать суффикс
+```bash
+FILE="archive.tar.gz"; echo "${FILE%.gz}"
+echo "${FILE%.txt}"
+```
+
+`$((a + b))` — арифметика
+```bash
+echo $((2 + 3))
+echo $((a + b))
+COUNT=$((COUNT + 1))
+```
 
 ### Условия и циклы
 
@@ -1415,15 +2367,47 @@ greet Мир
 
 ### Проверки в `[[ ]]`
 
-| Проверка | Истинно, если |
-|---|---|
-| `-f file` | Существует обычный файл |
-| `-d dir` | Существует папка |
-| `-e path` | Существует что угодно |
-| `-x file` | Исполняемый |
-| `-z "$s"` / `-n "$s"` | Строка пустая / не пустая |
-| `"$a" == "$b"` | Строки равны |
-| `$a -eq $b` | Числа равны (`-ne -lt -le -gt -ge`) |
+`[[ -f /etc/passwd ]]` — существует обычный файл
+```bash
+[[ -f /etc/passwd ]] && echo "файл существует"
+[[ -f config.yaml ]] || echo "нет конфига"
+```
+
+`[[ -d /etc ]]` — существует папка
+```bash
+[[ -d /etc ]] && echo "это папка"
+[[ -d ~/projects ]] || mkdir ~/projects
+```
+
+`[[ -e /tmp/lock ]]` — существует что угодно
+```bash
+[[ -e /tmp/lock ]] && echo "занято"
+[[ -e ~/.ssh ]] || echo "нет .ssh"
+```
+
+`[[ -x ./deploy.sh ]]` — файл исполняемый
+```bash
+[[ -x ./deploy.sh ]] && ./deploy.sh
+[[ -x /usr/bin/docker ]] || echo "нет docker"
+```
+
+`[[ -z "$s" ]]` — строка пустая
+```bash
+[[ -z "$NAME" ]] && echo "пусто"
+[[ -n "$NAME" ]] && echo "имя: $NAME"
+```
+
+`[[ "$a" == "$b" ]]` — строки равны
+```bash
+[[ "$1" == "start" ]] && echo "Запуск"
+[[ "$ENV" == "prod" ]] && echo "прод"
+```
+
+`[[ $a -eq $b ]]` — числа равны (`-ne -lt -le -gt -ge`)
+```bash
+[[ $# -eq 0 ]] && echo "нет аргументов"
+[[ $COUNT -gt 10 ]] && echo "много"
+```
 
 ### Алиасы (в `~/.bashrc`)
 
@@ -1437,17 +2421,6 @@ alias ports='ss -tulpn'
 Применить: `source ~/.bashrc`.
 
 > 💡 Проверяй скрипты утилитой **[ShellCheck](https://www.shellcheck.net/)** — она ловит типичные ошибки.
-
-**Переменные вживую:**
-
-```bash
-$ NAME="Alice"; echo "Привет, $NAME!"   # Привет, Alice!
-$ echo "${NAME:-гость}"                 # Alice (а если пусто — «гость»)
-$ FILE="archive.tar.gz"; echo "${FILE%.gz}"   # archive.tar — отрезать суффикс
-$ ./deploy.sh prod                       # $1 = prod, $# = 1
-$ echo $?                                # 0 — скрипт завершился успешно
-$ echo "Я — процесс $$"                 # PID текущей оболочки
-```
 
 ---
 
@@ -1584,48 +2557,50 @@ sudo crontab -u alice -l
 
 ## 🟡 23. Файрвол: ufw, firewalld, iptables
 
-| Действие | ufw (Ubuntu) | firewalld (RHEL/Fedora) |
-|---|---|---|
-| Статус | `sudo ufw status verbose` | `sudo firewall-cmd --list-all` |
-| Включить | `sudo ufw enable` | `sudo systemctl enable --now firewalld` |
-| Открыть порт | `sudo ufw allow 443/tcp` | `sudo firewall-cmd --add-port=443/tcp --permanent` |
-| Разрешить службу | `sudo ufw allow OpenSSH` | `sudo firewall-cmd --add-service=http --permanent` |
-| Закрыть порт | `sudo ufw delete allow 443/tcp` | `sudo firewall-cmd --remove-port=443/tcp --permanent` |
-| Разрешить IP | `sudo ufw allow from 10.0.0.5` | `sudo firewall-cmd --add-source=10.0.0.5 --permanent` |
-| Применить | — | `sudo firewall-cmd --reload` |
-
+`sudo ufw status verbose` — статус файрвола
 ```bash
-sudo iptables -L -n -v        # правила iptables
-sudo nft list ruleset         # правила nftables
+sudo ufw status verbose
+sudo firewall-cmd --list-all
+sudo iptables -L -n -v
+```
+
+`sudo ufw enable` — включить файрвол
+```bash
+sudo ufw enable
+sudo systemctl enable --now firewalld
 ```
 
 > 🔴 Перед `ufw enable` на удалённом сервере **обязательно** выполни `sudo ufw allow OpenSSH`, иначе потеряешь доступ.
 
-**Открыть сайт на сервере (Ubuntu):**
-
+`sudo ufw allow 443/tcp` — открыть порт
 ```bash
-$ sudo ufw allow OpenSSH        # сначала SSH, иначе после enable останешься без доступа
-$ sudo ufw allow 443/tcp        # HTTPS
-$ sudo ufw allow 80/tcp         # HTTP
-$ sudo ufw enable
-Firewall is active and enabled on system startup
-$ sudo ufw status verbose
-Status: active
-To                         Action      From
---                         ------      ----
-22/tcp                     ALLOW IN    Anywhere
-443/tcp                    ALLOW IN    Anywhere
+sudo ufw allow 443/tcp
+sudo ufw allow 80/tcp
+sudo firewall-cmd --add-port=443/tcp --permanent
 ```
 
-**То же на firewalld (RHEL/Fedora):**
-
+`sudo ufw allow OpenSSH` — разрешить службу
 ```bash
-$ sudo firewall-cmd --add-service=http --permanent
-success
-$ sudo firewall-cmd --add-port=443/tcp --permanent
-success
-$ sudo firewall-cmd --reload        # без reload правила не применятся
-$ sudo firewall-cmd --list-all      # проверить, что открылось
+sudo ufw allow OpenSSH
+sudo firewall-cmd --add-service=http --permanent
+```
+
+`sudo ufw delete allow 443/tcp` — закрыть порт
+```bash
+sudo ufw delete allow 443/tcp
+sudo firewall-cmd --remove-port=443/tcp --permanent
+```
+
+`sudo ufw allow from 10.0.0.5` — разрешить конкретный IP
+```bash
+sudo ufw allow from 10.0.0.5
+sudo firewall-cmd --add-source=10.0.0.5 --permanent
+```
+
+`sudo firewall-cmd --reload` — применить правила firewalld
+```bash
+sudo firewall-cmd --reload
+sudo firewall-cmd --add-port=443/tcp --permanent && sudo firewall-cmd --reload
 ```
 
 ---
@@ -2110,24 +3085,17 @@ sudo sync && echo 3 | sudo tee /proc/sys/vm/drop_caches   # сбросить к�
 
 ### Правильно менять чужие службы
 
-| Команда | Что делает |
-|---|---|
-| `systemctl cat nginx` | Показать unit и все drop-in файлы |
-| `sudo systemctl edit nginx` | Создать override (переживёт обновление пакета) |
-| `sudo systemctl edit --full nginx` | Скопировать весь unit для правки |
-| `sudo systemctl revert nginx` | Отменить все свои изменения |
-| `systemctl show nginx -p MainPID,MemoryCurrent,NRestarts` | Отдельные свойства |
-| `systemctl list-dependencies nginx` | Дерево зависимостей |
-| `systemd-analyze critical-chain` | Цепочка, задержавшая загрузку |
-| `systemd-analyze verify my.service` | Проверить unit на ошибки |
-| `systemd-cgls` / `systemd-cgtop` | Дерево cgroups / «top» по службам |
-
-> 🔴 Не правь файлы в `/usr/lib/systemd/system/` — обновление пакета их перезапишет. Твоё место — `/etc/systemd/system/`.
-
-**Пример: дать nginx авто-перезапуск после падения:**
-
+`systemctl cat nginx` — Показать unit и все drop-in файлы
 ```bash
-$ sudo systemctl edit nginx     # откроется редактор с override-файлом
+systemctl cat nginx     # показать итоговый unit: оригинал + твой override
+systemctl cat sshd
+```
+
+`sudo systemctl edit nginx` — Создать override (переживёт обновление пакета)
+```bash
+sudo systemctl edit nginx     # откроется редактор с override-файлом
+sudo systemctl daemon-reload
+sudo systemctl restart nginx
 ```
 
 ```ini
@@ -2136,10 +3104,52 @@ Restart=on-failure
 RestartSec=5
 ```
 
+`sudo systemctl edit --full nginx` — Скопировать весь unit для правки
 ```bash
-$ sudo systemctl daemon-reload
-$ sudo systemctl restart nginx
-$ systemctl cat nginx     # показать итоговый unit: оригинал + твой override
+sudo systemctl edit --full nginx
+sudo systemctl edit --full docker
+```
+
+`sudo systemctl revert nginx` — Отменить все свои изменения
+```bash
+sudo systemctl revert nginx
+sudo systemctl revert sshd
+```
+
+`systemctl show nginx -p MainPID,MemoryCurrent,NRestarts` — Отдельные свойства
+```bash
+systemctl show nginx -p MainPID,MemoryCurrent
+systemctl show sshd -p ActiveState,SubState
+```
+
+`systemctl list-dependencies nginx` — Дерево зависимостей
+```bash
+systemctl list-dependencies nginx
+systemctl list-dependencies --all multi-user.target
+```
+
+`systemd-analyze critical-chain` — Цепочка, задержавшая загрузку
+```bash
+systemd-analyze critical-chain
+systemd-analyze critical-chain graphical.target
+```
+
+`systemd-analyze verify my.service` — Проверить unit на ошибки
+```bash
+systemd-analyze verify my.service
+systemd-analyze verify /etc/systemd/system/myapp.service
+```
+
+`systemd-cgls` — Дерево cgroups / «top» по службам
+```bash
+systemd-cgls
+systemd-cgls -u system.slice
+```
+
+`systemd-cgtop` — Дерево cgroups / «top» по службам
+```bash
+systemd-cgtop
+systemd-cgtop -P
 ```
 
 ### Боевой unit: перезапуск, лимиты, изоляция
@@ -2266,24 +3276,43 @@ sudo sysctl --system                                # применить все 
 
 ### Модули ядра
 
-| Команда | Что делает |
-|---|---|
-| `lsmod` | Загруженные модули |
-| `modinfo e1000e` | Описание, версия, параметры модуля |
-| `sudo modprobe br_netfilter` | Загрузить с зависимостями |
-| `sudo modprobe -r pcspkr` | Выгрузить |
-| `echo br_netfilter \| sudo tee /etc/modules-load.d/k8s.conf` | Загружать при старте |
-| `echo "blacklist nouveau" \| sudo tee /etc/modprobe.d/blacklist-nouveau.conf` | Запретить модуль |
-
-**Пример: включить br_netfilter для Kubernetes:**
-
+`lsmod` — Загруженные модули
 ```bash
-$ sudo modprobe br_netfilter
-$ lsmod | grep br_netfilter
-br_netfilter           32768  0
-bridge                225280  1 br_netfilter
-$ echo br_netfilter | sudo tee /etc/modules-load.d/k8s.conf   # загружать при каждой загрузке
-$ modinfo br_netfilter | head -3   # описание и параметры модуля
+lsmod | grep br_netfilter
+lsmod
+lsmod | grep kvm
+```
+
+`modinfo e1000e` — Описание, версия, параметры модуля
+```bash
+modinfo br_netfilter | head -3   # описание и параметры модуля
+modinfo e1000e
+modinfo br_netfilter
+```
+
+`sudo modprobe br_netfilter` — Загрузить с зависимостями
+```bash
+sudo modprobe br_netfilter
+sudo modprobe kvm_intel
+```
+
+`sudo modprobe -r pcspkr` — Выгрузить
+```bash
+sudo modprobe -r pcspkr
+sudo modprobe -r nouveau
+```
+
+`echo br_netfilter | sudo tee /etc/modules-load.d/k8s.conf` — Загружать при старте
+```bash
+echo br_netfilter | sudo tee /etc/modules-load.d/k8s.conf   # загружать при каждой загрузке
+echo overlay | sudo tee /etc/modules-load.d/overlay.conf
+```
+
+`echo "blacklist nouveau" | sudo tee /etc/modprobe.d/blacklist-nouveau.conf` — Запретить модуль
+```bash
+echo br_netfilter | sudo tee /etc/modules-load.d/k8s.conf   # загружать при каждой загрузке
+echo "blacklist nouveau" | sudo tee /etc/modprobe.d/blacklist-nouveau.conf
+echo "blacklist pcspkr" | sudo tee /etc/modprobe.d/nobeep.conf
 ```
 
 ### Параметры загрузки ядра
@@ -2347,8 +3376,6 @@ sudo sshd -t && sudo systemctl reload ssh      # проверить конфиг
 
 > 💡 Имя начинается с `00-`, потому что sshd берёт **первое** найденное значение параметра, а в облачных образах Ubuntu уже есть `50-cloud-init.conf` с `PasswordAuthentication yes`. Итоговые настройки: `sudo sshd -T`.
 
-> 🔴 Не закрывай текущую SSH-сессию, пока не проверишь вход **в новом окне** — иначе можно остаться без доступа.
-
 ### fail2ban — бан за перебор паролей
 
 ```ini
@@ -2390,29 +3417,75 @@ sudo lynis audit system                               # комплексный �
 
 ### SELinux (RHEL, Fedora) и AppArmor (Ubuntu, Debian)
 
-| Команда | Что делает |
-|---|---|
-| `getenforce` / `sestatus` | Режим SELinux: Enforcing / Permissive / Disabled |
-| `ls -Z /var/www` | Контексты файлов |
-| `sudo restorecon -Rv /var/www` | Вернуть правильные контексты (после `mv` файлов) |
-| `sudo semanage fcontext -a -t httpd_sys_content_t "/srv/site(/.*)?"` | Задать контекст для своей папки |
-| `sudo setsebool -P httpd_can_network_connect on` | Разрешить веб-серверу исходящие соединения |
-| `sudo semanage port -a -t http_port_t -p tcp 8081` | Разрешить службе новый порт |
-| `sudo ausearch -m avc -ts recent` | Что SELinux заблокировал |
-| `sudo ausearch -m avc -ts recent \| audit2why` | Почему и как исправить |
-| `sudo aa-status` | Профили AppArmor |
-| `sudo aa-complain /etc/apparmor.d/usr.sbin.nginx` | Перевести профиль в режим «только логировать» |
+`getenforce` — Режим SELinux: Enforcing / Permissive / Disabled
+```bash
+getenforce
+sestatus
+```
+
+`sestatus` — Режим SELinux: Enforcing / Permissive / Disabled
+```bash
+sestatus
+sestatus | grep -i mode
+```
+
+`ls -Z /var/www` — Контексты файлов
+```bash
+ls -Z /srv/shop/index.html       # проверить контекст файла
+ls -Z /var/www
+ls -Z /srv/shop
+```
+
+`sudo restorecon -Rv /var/www` — Вернуть правильные контексты (после `mv` файлов)
+```bash
+sudo restorecon -Rv /srv/shop     # вернуть контексты, иначе SELinux блокирует доступ
+sudo mv /var/www/shop /srv/shop
+```
+
+`sudo semanage fcontext -a -t httpd_sys_content_t "/srv/site(/.*)?"` — Задать контекст для своей папки
+```bash
+sudo semanage fcontext -a -t httpd_sys_content_t "/srv/site(/.*)?"
+sudo semanage fcontext -l | grep httpd_sys_content_t
+```
+
+`sudo setsebool -P httpd_can_network_connect on` — Разрешить веб-серверу исходящие соединения
+```bash
+sudo setsebool -P httpd_can_network_connect on
+sudo getsebool httpd_can_network_connect
+```
+
+`sudo semanage port -a -t http_port_t -p tcp 8081` — Разрешить службе новый порт
+```bash
+sudo semanage port -a -t http_port_t -p tcp 8081
+sudo semanage port -l | grep http_port_t
+```
+
+`sudo ausearch -m avc -ts recent` — Что SELinux заблокировал
+```bash
+sudo ausearch -m avc -ts recent | audit2why   # что именно заблокировали и почему
+sudo ausearch -m avc -ts recent
+sudo ausearch -m avc -ts today
+```
+
+`sudo ausearch -m avc -ts recent | audit2why` — Почему и как исправить
+```bash
+sudo ausearch -m avc -ts recent | audit2why   # что именно заблокировали и почему
+sudo ausearch -m avc -ts today | audit2allow
+```
+
+`sudo aa-status` — Профили AppArmor
+```bash
+sudo aa-status
+sudo aa-status | grep -i enforce
+```
+
+`sudo aa-complain /etc/apparmor.d/usr.sbin.nginx` — Перевести профиль в режим «только логировать»
+```bash
+sudo aa-complain /etc/apparmor.d/usr.sbin.nginx
+sudo aa-enforce /etc/apparmor.d/usr.sbin.nginx
+```
 
 > 💡 «Permission denied», хотя права и владелец правильные? Почти всегда это SELinux / AppArmor. Не отключай его — исправь контекст.
-
-**Классика: перенёс сайт в другую папку — nginx отвечает 403:**
-
-```bash
-$ sudo mv /var/www/shop /srv/shop
-$ sudo restorecon -Rv /srv/shop     # вернуть контексты, иначе SELinux блокирует доступ
-$ ls -Z /srv/shop/index.html       # проверить контекст файла
-$ sudo ausearch -m avc -ts recent | audit2why   # что именно заблокировали и почему
-```
 
 ### auditd — кто и когда трогал файл
 
@@ -2473,35 +3546,120 @@ sudo nsenter -t "$(docker inspect -f '{{.State.Pid}}' web)" -n ss -tlnp   # от
 
 Podman — совместимая замена Docker без демона и с rootless-режимом: почти все команды ниже работают, если заменить `docker` на `podman`.
 
-| Команда | Что делает |
-|---|---|
-| `docker run -d --name web -p 8080:80 nginx` | Запустить в фоне с пробросом порта |
-| `docker run --rm -it ubuntu bash` | Временный интерактивный контейнер |
-| `docker run -d -v data:/var/lib/mysql --restart unless-stopped mysql` | С томом и автоперезапуском |
-| `docker run --memory 512m --cpus 1.5 app` | С ограничениями (cgroups) |
-| `docker ps -a` | Все контейнеры |
-| `docker logs -f --tail 100 web` | Логи |
-| `docker exec -it web sh` | Зайти внутрь |
-| `docker inspect web` | Всё о контейнере (JSON) |
-| `docker stats` | CPU / RAM в реальном времени |
-| `docker cp web:/etc/nginx/nginx.conf .` | Скопировать файл из контейнера |
-| `docker build -t myapp:1.0 .` | Собрать образ |
-| `docker images` / `docker rmi img` | Образы / удалить образ |
-| `docker volume ls` | Тома |
-| `docker system df` | Сколько места занимает Docker |
-| `docker system prune -a` | 🔴 Удалить всё неиспользуемое |
-| `docker compose up -d` / `docker compose logs -f` / `docker compose down` | Compose-проект |
-
-**Жизненный цикл контейнера:**
-
+`docker run -d --name web -p 8080:80 nginx` — Запустить в фоне с пробросом порта
 ```bash
-$ docker run -d --name web -p 8080:80 nginx   # запустить nginx, порт 8080 снаружи → 80 внутри
-$ docker ps
-CONTAINER ID   IMAGE   STATUS         PORTS
-a1b2c3d4e5f6   nginx   Up 5 seconds   0.0.0.0:8080->80/tcp
-$ docker logs -f --tail 20 web    # смотреть логи
-$ docker exec -it web sh          # зайти внутрь контейнера
-$ docker stop web && docker rm web   # остановить и удалить
+docker run -d --name web -p 8080:80 nginx   # запустить nginx, порт 8080 снаружи → 80 внутри
+docker run -d --name db -p 5432:5432 postgres
+```
+
+`docker run --rm -it ubuntu bash` — Временный интерактивный контейнер
+```bash
+docker run --rm -it ubuntu bash
+docker run --rm -it python:3.12 python
+```
+
+`docker run -d -v data:/var/lib/mysql --restart unless-stopped mysql` — С томом и автоперезапуском
+```bash
+docker run -d -v data:/var/lib/mysql --restart unless-stopped mysql
+docker run -d -v $(pwd)/html:/usr/share/nginx/html:ro nginx
+```
+
+`docker run --memory 512m --cpus 1.5 app` — С ограничениями (cgroups)
+```bash
+docker run --memory 512m --cpus 1.5 app
+docker run --memory 1g --cpus 2 nginx
+```
+
+`docker ps -a` — Все контейнеры
+```bash
+docker ps
+docker ps -a
+docker ps --format "{{.Names}} {{.Status}}"
+```
+
+`docker logs -f --tail 100 web` — Логи
+```bash
+docker logs -f --tail 20 web    # смотреть логи
+docker logs -f --tail 100 web
+docker logs --tail 50 web
+```
+
+`docker exec -it web sh` — Зайти внутрь
+```bash
+docker exec -it web sh          # зайти внутрь контейнера
+docker exec web ls /etc/nginx
+```
+
+`docker inspect web` — Всё о контейнере (JSON)
+```bash
+docker inspect web
+docker inspect web | grep -i ipaddress
+```
+
+`docker stats` — CPU / RAM в реальном времени
+```bash
+docker stats
+docker stats --no-stream
+```
+
+`docker cp web:/etc/nginx/nginx.conf .` — Скопировать файл из контейнера
+```bash
+docker cp web:/etc/nginx/nginx.conf .
+docker cp ./config.conf web:/etc/nginx/conf.d/
+```
+
+`docker build -t myapp:1.0 .` — Собрать образ
+```bash
+docker build -t myapp:1.0 .
+docker build -t myapp:latest --no-cache .
+```
+
+`docker images` — Образы / удалить образ
+```bash
+docker images
+docker images nginx
+```
+
+`docker rmi img` — Образы / удалить образ
+```bash
+docker rmi nginx:1.0
+docker rmi $(docker images -q)
+```
+
+`docker volume ls` — Тома
+```bash
+docker volume ls
+docker volume ls --filter dangling=true
+```
+
+`docker system df` — Сколько места занимает Docker
+```bash
+docker system df
+docker system df -v
+```
+
+`docker system prune -a` — 🔴 Удалить всё неиспользуемое
+```bash
+docker system prune -a
+docker system prune -f
+```
+
+`docker compose up -d` — Compose-проект
+```bash
+docker compose up -d
+docker compose up -d --build
+```
+
+`docker compose logs -f` — Compose-проект
+```bash
+docker compose logs -f
+docker compose logs -f web
+```
+
+`docker compose down` — Compose-проект
+```bash
+docker compose down
+docker compose down -v
 ```
 
 ### Dockerfile: хорошие практики
@@ -3379,49 +4537,43 @@ strace -e trace=openat ls /nonexistent 2>&1 | tail -3   # как выгляди�
 
 ## 📘 Глоссарий
 
-| Термин | Коротко |
-|---|---|
-| **Shell** | Оболочка — программа, которая читает и выполняет команды (bash, zsh) |
-| **Root** | Суперпользователь с UID 0, может всё |
-| **PID / PPID** | Номер процесса / номер его родителя |
-| **Daemon** | Фоновая служба без терминала (sshd, cron) |
-| **Inode** | Запись с метаданными файла; имя — лишь ссылка на неё |
-| **Mount point** | Папка, к которой подключён раздел или устройство |
-| **Unit** | Объект systemd: служба (`.service`), таймер (`.timer`), точка монтирования (`.mount`) |
-| **Pipe** | `\|` — передача вывода одной команды на вход другой |
-| **Exit code** | Код завершения команды: 0 — успех |
-| **Environment** | Переменные окружения, наследуемые процессами |
-| **Repository** | Сервер с пакетами дистрибутива |
-| **Kernel module** | Драйвер, подгружаемый в ядро на лету (`lsmod`, `modprobe`) |
-| **Swap** | Область на диске, расширяющая оперативную память |
-| **TTY** | Терминал; `tty` покажет текущий |
-| **FHS** | Стандарт структуры каталогов Linux |
-| **cgroup** | Механизм ядра для лимитов CPU, памяти и I/O группы процессов |
-| **Namespace** | Изоляция того, что видит процесс: PID, сеть, ФС, hostname — основа контейнеров |
-| **LVM** | Логические тома: гибкие разделы поверх дисков, расширение на лету, снапшоты |
-| **RAID** | Объединение дисков для скорости и/или отказоустойчивости (mdadm) |
-| **SELinux / AppArmor** | Мандатный контроль доступа поверх обычных прав |
-| **Capabilities** | Отдельные привилегии root, которые можно выдать программе точечно |
-| **eBPF** | Безопасные программы внутри ядра для трассировки, сети и безопасности |
-| **PSI** | Pressure Stall Information — сколько времени задачи ждут CPU, память или диск |
-| **Drop-in** | Файл-дополнение к unit systemd (`systemctl edit`), не трогающий оригинал |
-| **chroot** | Запуск команд с другим корнем ФС — используется при восстановлении системы |
+Нашёл ошибку или знаешь полезную команду?
 
----
+1. Сделай **Fork** репозитория
+2. Добавь или исправь команду (коротко, с понятным описанием)
+3. Открой **Pull Request**
+
+Идеи и вопросы — в **Issues**.
+
+<div align="center">
+
+**Если шпаргалка помогла — поставь ⭐, это помогает другим найти её!**
+
+Распространяется по лицензии **MIT**.
+
+</div>
+
+<sub>linux шпаргалка · команды linux · linux cheat sheet · bash шпаргалка · терминал linux для начинающих · команды терминала ubuntu · linux commands · shell cheatsheet · devops · sysadmin · chmod · grep · sed · awk · ssh · systemctl · journalctl · cron · vim · lvm · raid · cgroups · namespaces · selinux · docker · podman · ebpf · strace · perf · sysctl · hardening · собеседование linux</sub>
 
 ## 📖 Полезные ресурсы
 
-- [The Linux Command Line](https://linuxcommand.org/tlcl.php) — бесплатная книга Уильяма Шоттса
-- [explainshell.com](https://explainshell.com) — разбор любой команды по частям
-- [tldr pages](https://tldr.sh) — короткие примеры для тысяч команд
-- [ShellCheck](https://www.shellcheck.net) — проверка bash-скриптов
-- [crontab.guru](https://crontab.guru) — редактор cron-выражений
-- [OverTheWire: Bandit](https://overthewire.org/wargames/bandit/) — игра для практики Linux
-- [Arch Wiki](https://wiki.archlinux.org) — лучшая документация, полезна для любого дистрибутива
-- [Brendan Gregg: Linux Performance](https://www.brendangregg.com/linuxperf.html) — всё о производительности и eBPF
-- [GTFOBins](https://gtfobins.github.io) — как стандартные утилиты используют для повышения привилегий
+Нашёл ошибку или знаешь полезную команду?
 
----
+1. Сделай **Fork** репозитория
+2. Добавь или исправь команду (коротко, с понятным описанием)
+3. Открой **Pull Request**
+
+Идеи и вопросы — в **Issues**.
+
+<div align="center">
+
+**Если шпаргалка помогла — поставь ⭐, это помогает другим найти её!**
+
+Распространяется по лицензии **MIT**.
+
+</div>
+
+<sub>linux шпаргалка · команды linux · linux cheat sheet · bash шпаргалка · терминал linux для начинающих · команды терминала ubuntu · linux commands · shell cheatsheet · devops · sysadmin · chmod · grep · sed · awk · ssh · systemctl · journalctl · cron · vim · lvm · raid · cgroups · namespaces · selinux · docker · podman · ebpf · strace · perf · sysctl · hardening · собеседование linux</sub>
 
 ## 🤝 Как помочь проекту
 
